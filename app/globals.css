@@ -4,9 +4,9 @@
   --background: #02040A;
   /* Deep dark blue/black */
   --foreground: #ededed;
-  --neon-blue: #00F0FF;
-  --neon-green: #00FF9D;
-  --neon-purple: #2D00F7;
+  --cardano-blue: #0033AD;
+  --charli3-orange: #F97316;
+  --soft-blue: #60A5FA;
 }
 
 @theme inline {
@@ -14,9 +14,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-neon-blue: var(--neon-blue);
-  --color-neon-green: var(--neon-green);
-  --color-neon-purple: var(--neon-purple);
+  --color-cardano-blue: var(--cardano-blue);
+  --color-charli3-orange: var(--charli3-orange);
+  --color-soft-blue: var(--soft-blue);
+  /* Map old names to new colors to maintain compatibility with existing classes during transition */
+  --color-neon-blue: var(--soft-blue);
+  --color-neon-green: var(--cardano-blue);
+  --color-neon-purple: var(--charli3-orange);
   --breakpoint-xs: 380px;
 }
 

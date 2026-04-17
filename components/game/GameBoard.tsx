@@ -199,7 +199,7 @@ export const GameBoard: React.FC = () => {
 
         const rpcUrl = process.env.NEXT_PUBLIC_TEZOS_RPC_URL || 'https://rpc.tzkt.io/mainnet';
         const wallet = new BeaconWallet({
-          name: "BYNOMO",
+          name: "CHARLI3OPTION",
           preferredNode: rpcUrl,
           network: { type: NetworkType.MAINNET, rpcUrl }
         } as any);
@@ -586,23 +586,23 @@ export const GameBoard: React.FC = () => {
 
       {/* Floating Toggle Button - Fixed to bottom (Mobile only) */}
       {!isPanelOpen && (
-        <div className="sm:hidden fixed bottom-24 left-4 z-40 animate-in slide-in-from-left duration-300">
+                <div className="sm:hidden fixed bottom-24 left-4 z-40 animate-in slide-in-from-left duration-300">
           <div className="flex flex-col items-start gap-1">
             {/* Small win indicator if available */}
             {bets.length > 0 && bets[0].won && (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="ml-8 text-[11px] font-black text-emerald-400 drop-shadow-[0_0_8px_rgba(16,185,129,0.5)] flex items-center gap-1"
+                className="ml-8 text-[11px] font-black text-blue-400 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)] flex items-center gap-1"
               >
                 <span>+{parseFloat(bets[0].payout).toFixed(2)} {currencySymbol}</span>
               </motion.div>
             )}
             <button
               onClick={() => setIsPanelOpen(true)}
-              className="bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl p-2 px-4 flex items-center gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all active:scale-95 border-emerald-500/20"
+              className="bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl p-2 px-4 flex items-center gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all active:scale-95 border-blue-500/20"
             >
-              <div className="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400 shadow-inner">
+              <div className="w-9 h-9 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 shadow-inner">
                 <Wallet className="w-5 h-5" />
               </div>
               <div className="flex flex-col items-start">
@@ -617,9 +617,9 @@ export const GameBoard: React.FC = () => {
       )}
 
 
-      {/* Modern Quick Bet Panel — height-capped + internal scroll so wallet/blitz never overflows under the viewport */}
+      {/* Modern Quick Bet Panel */}
       <div className="absolute top-2 bottom-6 left-4 right-4 sm:top-4 sm:bottom-12 sm:left-8 sm:right-auto z-[110] pointer-events-none flex min-h-0 flex-col justify-end">
-        <div className={`max-h-full min-h-0 bg-gradient-to-br from-black/95 via-purple-950/30 to-black/95 backdrop-blur-xl border border-purple-500/20 rounded-2xl shadow-2xl overflow-hidden w-full sm:w-[300px] transition-all duration-300 ease-out pointer-events-auto flex flex-col ${isPanelOpen
+        <div className={`max-h-full min-h-0 bg-gradient-to-br from-black/95 via-blue-950/30 to-black/95 backdrop-blur-xl border border-blue-500/20 rounded-2xl shadow-2xl overflow-hidden w-full sm:w-[300px] transition-all duration-300 ease-out pointer-events-auto flex flex-col ${isPanelOpen
           ? 'translate-y-0 opacity-100 scale-100'
           : 'translate-y-full opacity-0 scale-95 !pointer-events-none sm:translate-y-0 sm:opacity-100 sm:scale-100 sm:!pointer-events-auto'
           }`}>
@@ -638,7 +638,7 @@ export const GameBoard: React.FC = () => {
               data-tour="classic-mode"
               onClick={() => setGameMode('binomo')}
               className={`flex-1 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-tighter transition-all duration-200 ${gameMode === 'binomo'
-                ? 'bg-purple-600/20 text-purple-400 border border-purple-500/40'
+                ? 'bg-blue-600/20 text-blue-400 border border-blue-500/40'
                 : 'text-gray-500 hover:text-gray-300'
                 }`}
             >
@@ -671,7 +671,7 @@ export const GameBoard: React.FC = () => {
             <button
               onClick={() => setActiveTab('bet')}
               className={`flex-1 flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 ${activeTab === 'bet'
-                ? 'bg-gradient-to-r from-purple-600 to-purple-500 text-white shadow-lg shadow-purple-500/30'
+                ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-500/30'
                 : 'text-gray-400 hover:text-white hover:bg-white/5'
                 }`}
             >
@@ -703,28 +703,28 @@ export const GameBoard: React.FC = () => {
             {isUnauthorized && (
               <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
                 <div className="w-full space-y-4 text-center animate-in fade-in zoom-in duration-300">
-                  <div className="w-12 h-12 bg-purple-500/10 border border-purple-500/20 rounded-2xl flex items-center justify-center mx-auto shadow-lg">
-                    <Key className="w-6 h-6 text-purple-400" />
-                  </div>
-                  <div>
-                    <h4 className="text-white font-black uppercase tracking-[0.2em] text-[10px]">Access Restricted</h4>
-                  </div>
-                  <div className="space-y-3">
-                    <input
-                      type="text"
-                      value={accessInput}
-                      onChange={(e) => setAccessInput(e.target.value.toUpperCase())}
-                      placeholder="ENTER CODE"
-                      disabled={isValidating}
-                      className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-3 text-center text-white font-mono text-base tracking-[0.2em] placeholder:tracking-normal placeholder:text-white/10 focus:outline-none focus:border-purple-500/50 transition-all"
-                    />
-                    <button
-                      onClick={handleValidateAccess}
-                      disabled={!accessInput || isValidating}
-                      className="w-full bg-white text-black font-black uppercase tracking-widest text-[10px] py-3 rounded-xl hover:bg-gray-200 transition-all disabled:opacity-50"
-                    >
-                      {isValidating ? 'Validating...' : 'Unlock Node'}
-                    </button>
+                      <div className="w-12 h-12 bg-blue-500/10 border border-blue-500/20 rounded-2xl flex items-center justify-center mx-auto shadow-lg">
+                        <Key className="w-6 h-6 text-blue-400" />
+                      </div>
+                      <div>
+                        <h4 className="text-white font-black uppercase tracking-[0.2em] text-[10px]">Access Restricted</h4>
+                      </div>
+                      <div className="space-y-3">
+                        <input
+                          type="text"
+                          value={accessInput}
+                          onChange={(e) => setAccessInput(e.target.value.toUpperCase())}
+                          placeholder="ENTER CODE"
+                          disabled={isValidating}
+                          className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-3 text-center text-white font-mono text-base tracking-[0.2em] placeholder:tracking-normal placeholder:text-white/10 focus:outline-none focus:border-blue-500/50 transition-all"
+                        />
+                        <button
+                          onClick={handleValidateAccess}
+                          disabled={!accessInput || isValidating}
+                          className="w-full bg-white text-black font-black uppercase tracking-widest text-[10px] py-3 rounded-xl hover:bg-gray-200 transition-all disabled:opacity-50"
+                        >
+                          {isValidating ? 'Validating...' : 'Unlock Node'}
+                        </button>
                     {accessError && (
                       <p className="text-red-500 text-[8px] font-black uppercase tracking-widest">{accessError}</p>
                     )}
@@ -749,7 +749,7 @@ export const GameBoard: React.FC = () => {
                           className={`
                             py-2.5 rounded-lg font-bold text-sm transition-all duration-200
                             ${betAmount === amt.toString()
-                              ? 'bg-gradient-to-b from-purple-500 to-purple-600 text-white shadow-lg shadow-purple-500/30 scale-105'
+                              ? 'bg-gradient-to-b from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/30 scale-105'
                               : 'bg-white/5 text-gray-300 hover:bg-white/10 hover:scale-102'
                             }
                           `}
@@ -779,7 +779,7 @@ export const GameBoard: React.FC = () => {
                           className={`
                             py-3 sm:py-2.5 rounded-xl font-black text-[10px] sm:text-xs transition-all duration-300 border
                             ${selectedDuration === duration
-                              ? 'bg-purple-600/20 border-purple-500/50 text-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.3)] scale-105 z-10'
+                              ? 'bg-blue-600/20 border-blue-500/50 text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.3)] scale-105 z-10'
                               : 'bg-black/40 border-white/5 text-gray-500 hover:text-gray-300 hover:border-white/10'
                             }
                             disabled:opacity-50 disabled:cursor-not-allowed
@@ -809,7 +809,7 @@ export const GameBoard: React.FC = () => {
                         className="flex-1 bg-transparent px-2 py-2 text-white font-mono text-base focus:outline-none min-w-0"
                         placeholder="0.00"
                       />
-                      <span className="px-2 py-1.5 bg-purple-500/20 rounded-lg text-purple-400 text-[10px] font-bold shrink-0">
+                      <span className="px-2 py-1.5 bg-blue-500/20 rounded-lg text-blue-400 text-[10px] font-bold shrink-0">
                         {currencySymbol}
                       </span>
                     </div>
@@ -821,10 +821,10 @@ export const GameBoard: React.FC = () => {
                       <button
                         onClick={() => handleBynomoBet('UP')}
                         disabled={!isWalletConnected || isPlacingBet || isUnauthorized}
-                        className="group relative flex flex-col items-center justify-center gap-1 py-4 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-2xl transition-all duration-200 active:scale-95 disabled:opacity-50"
+                        className="group relative flex flex-col items-center justify-center gap-1 py-4 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 rounded-2xl transition-all duration-200 active:scale-95 disabled:opacity-50"
                       >
-                        <div className="text-emerald-500 text-2xl font-bold group-hover:scale-110 transition-transform">▲</div>
-                        <span className="text-emerald-400 text-xs font-black tracking-tighter uppercase">Higher</span>
+                        <div className="text-blue-500 text-2xl font-bold group-hover:scale-110 transition-transform">▲</div>
+                        <span className="text-blue-400 text-xs font-black tracking-tighter uppercase">Higher</span>
                       </button>
 
                       <button
@@ -838,8 +838,8 @@ export const GameBoard: React.FC = () => {
                     </div>
                   ) : gameMode === 'box' ? (
                     <div className="pt-2">
-                      <div className="bg-purple-500/10 border border-purple-500/30 rounded-2xl p-4 text-center">
-                        <p className="text-purple-300 text-xs font-bold uppercase tracking-widest mb-1">Box Mode Active</p>
+                      <div className="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-4 text-center">
+                        <p className="text-blue-300 text-xs font-bold uppercase tracking-widest mb-1">Box Mode Active</p>
                         <p className="text-gray-400 text-[10px] leading-relaxed">
                           Click any cell on the grid chart to place your bet. Each cell has a different multiplier based on its distance from the current price.
                         </p>
@@ -847,8 +847,8 @@ export const GameBoard: React.FC = () => {
                     </div>
                   ) : (
                     <div className="pt-2">
-                      <div className="bg-purple-500/10 border border-purple-500/30 rounded-2xl p-4 text-center">
-                        <p className="text-purple-300 text-xs font-bold uppercase tracking-widest mb-1">Draw Mode Active</p>
+                      <div className="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-4 text-center">
+                        <p className="text-blue-300 text-xs font-bold uppercase tracking-widest mb-1">Draw Mode Active</p>
                         <p className="text-gray-400 text-[10px] leading-relaxed">
                           Draw a box on chart → then confirm to place your bet.
                         </p>
@@ -927,7 +927,7 @@ export const GameBoard: React.FC = () => {
                       </div>
 
                       {/* Wallet Balance Display */}
-                      <div className="bg-gradient-to-br from-purple-500/10 to-transparent rounded-xl p-4 border border-purple-500/20">
+                      <div className="bg-gradient-to-br from-blue-500/10 to-transparent rounded-xl p-4 border border-blue-500/20">
                         <div className="flex justify-between items-start mb-1">
                           <p className="text-gray-400 text-[10px] uppercase tracking-widest">Wallet Balance</p>
                           {network === 'SOL' && (
@@ -951,7 +951,7 @@ export const GameBoard: React.FC = () => {
                           <span className="text-2xl font-bold text-white">
                             {isLoadingBalance ? 'Loading...' : formatBalance(activeWalletBalance)}
                           </span>
-                          <span className="text-purple-400 text-sm font-medium">{currencySymbol}</span>
+                          <span className="text-blue-400 text-sm font-medium">{currencySymbol}</span>
                         </div>
                       </div>
 
@@ -1016,7 +1016,7 @@ export const GameBoard: React.FC = () => {
                         onClick={handleEnterBlitz}
                         disabled={!isWalletConnected || hasBlitzAccess || isActivatingBlitz || isUnauthorized}
                         className={`w-full py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 transform active:scale-95 ${hasBlitzAccess
-                          ? 'bg-emerald-500/20 border-2 border-emerald-500/40 text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.1)] cursor-default'
+                          ? 'bg-blue-500/20 border-2 border-blue-500/40 text-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.1)] cursor-default'
                           : !isWalletConnected
                             ? 'bg-gray-800 text-gray-500 border border-gray-700'
                             : 'bg-gradient-to-r from-orange-500 via-red-500 to-orange-500 bg-[length:200%_auto] hover:bg-right text-white shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 border-t border-white/20'
@@ -1059,7 +1059,7 @@ export const GameBoard: React.FC = () => {
                 Connect wallet to start trading
               </p>
             ) : isUnauthorized ? (
-              <p className="text-purple-500 text-[10px] font-black uppercase tracking-widest text-center animate-pulse">
+              <p className="text-blue-500 text-[10px] font-black uppercase tracking-widest text-center animate-pulse">
                 Initialization Required
               </p>
             ) : (

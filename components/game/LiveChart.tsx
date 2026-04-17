@@ -86,7 +86,7 @@ const ASSET_CONFIG: Record<AssetType, { name: string; symbol: string; pair: stri
   DJI: { name: 'Dow Jones', symbol: 'DJI', pair: 'DJI/USD', logo: '/logos/stock-DJI-logo.png', category: 'Stocks', decimals: 2 },
   
   // Custom
-  BYNOMO: { name: 'Bynomo Token', symbol: 'BYNOMO', pair: 'BYNOMO/SOL', logo: 'https://ucarecdn.com/7a6858e8-6e54-473c-b6df-7f938d28a38c/-/preview/256x256/', category: 'Crypto', decimals: 6 },
+  BYNOMO: { name: 'Charli3 Token', symbol: 'CHARLI3', pair: 'CHARLI3/ADA', logo: '/overflowlogo.png', category: 'Crypto', decimals: 6 },
 
   // Added Assets — all using local files, no external CDN dependencies
   LINK: { name: 'Chainlink', symbol: 'LINK', pair: 'LINK/USD', logo: '/logos/chainlink-link-logo.png', category: 'Crypto', decimals: 3 },
@@ -1099,10 +1099,10 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
         const distFromCenter = Math.abs(rowPriceCenter - currentPrice) / priceRange;
         const intensity = Math.min(distFromCenter * 1.5, 1);
 
-        // Orange hue for Blitz, Purple otherwise
-        const hue = isBlitzBoosted ? 25 : 270;
-        const saturation = isBlitzBoosted ? 80 + intensity * 15 : 50 + intensity * 30;
-        const lightness = isBlitzBoosted ? 55 : 45;
+        // Blue hue for primary theme, Orange for Blitz
+        const hue = isBlitzBoosted ? 25 : 220;
+        const saturation = isBlitzBoosted ? 80 + intensity * 15 : 70 + intensity * 20;
+        const lightness = isBlitzBoosted ? 55 : 50;
         const alpha = isBlitzBoosted ? 0.5 - intensity * 0.2 : 0.4 - intensity * 0.35;
 
         const cellColor = `hsla(${hue}, ${saturation}%, ${lightness}%, ${Math.max(0.05, alpha)})`;
@@ -1251,8 +1251,8 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
           <div className="flex flex-col items-center gap-4">
             {/* Spinner */}
             <div className="relative w-16 h-16">
-              <div className="absolute inset-0 border-4 border-purple-500/20 rounded-full"></div>
-              <div className="absolute inset-0 border-4 border-transparent border-t-purple-500 rounded-full animate-spin"></div>
+              <div className="absolute inset-0 border-4 border-blue-500/20 rounded-full"></div>
+              <div className="absolute inset-0 border-4 border-transparent border-t-blue-500 rounded-full animate-spin"></div>
             </div>
             {/* Text */}
             <div className="text-center">
@@ -1294,7 +1294,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                       top: cell.y - 5,
                       width: cell.width + 10,
                       height: cell.height + 10,
-                      backgroundColor: '#a855f7',
+                      backgroundColor: '#3b82f6',
                       opacity: 0.5
                     }}
                   />
@@ -1305,9 +1305,9 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                       top: cell.y,
                       width: cell.width,
                       height: cell.height,
-                      backgroundColor: 'rgba(168, 85, 247, 0.9)',
+                      backgroundColor: 'rgba(59, 130, 246, 0.9)',
                       border: '2px solid #ffffff',
-                      boxShadow: '0 0 20px #a855f7'
+                      boxShadow: '0 0 20px #3b82f6'
                     }}
                   >
                     <div className="flex flex-col items-center">
@@ -1385,10 +1385,10 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                   {hasBet ? (
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex flex-col items-center">
-                        <span className="text-[14px] font-black text-white tracking-tighter leading-none drop-shadow-[0_0_10px_rgba(0,255,255,0.5)]">
+                        <span className="text-[14px] font-black text-white tracking-tighter leading-none drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
                           {(parseFloat(cellBets.get(cell.id)?.amount as any || '0') * parseFloat(cellBets.get(cell.id)?.multiplier as any || '1')).toFixed(2)}
                         </span>
-                        <span className="text-[7px] font-black uppercase text-cyan-400/80 tracking-[0.2em] mt-0.5">
+                        <span className="text-[7px] font-black uppercase text-blue-400/80 tracking-[0.2em] mt-0.5">
                           {currencySymbol}
                         </span>
                       </div>
@@ -1440,8 +1440,8 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                 top: Math.min(drawStart.y, drawCurrent.y),
                 width: Math.abs(drawCurrent.x - drawStart.x),
                 height: Math.abs(drawCurrent.y - drawStart.y),
-                border: '2px dashed rgba(168,85,247,0.9)',
-                backgroundColor: 'rgba(168,85,247,0.08)',
+                border: '2px dashed rgba(59,130,246,0.9)',
+                backgroundColor: 'rgba(59,130,246,0.08)',
                 borderRadius: 4,
               }}
             />
@@ -1457,8 +1457,8 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                   top: pendingBox.y,
                   width: pendingBox.width,
                   height: pendingBox.height,
-                  border: '2px dashed rgba(168,85,247,0.95)',
-                  backgroundColor: 'rgba(168,85,247,0.12)',
+                  border: '2px dashed rgba(59,130,246,0.95)',
+                  backgroundColor: 'rgba(59,130,246,0.12)',
                   borderRadius: 4,
                 }}
               />
@@ -1474,7 +1474,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                 <div className="bg-black/80 backdrop-blur-xl border border-purple-500/30 rounded-2xl p-3 shadow-2xl">
                   <div className="flex items-center justify-between gap-3 mb-2">
                     <div>
-                      <div className="text-white text-xs font-bold uppercase tracking-wider text-purple-300">Draw Bet</div>
+                      <div className="text-white text-xs font-bold uppercase tracking-wider text-blue-300">Draw Bet</div>
                       <div className="text-white text-sm font-mono">
                         {pendingBox.multiplier.toFixed(2)}x
                       </div>
@@ -1498,7 +1498,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                     <button
                       onClick={handlePlaceDrawBet}
                       disabled={isPlacingBet || !userAddress}
-                      className="flex-1 py-2 rounded-xl bg-purple-600/90 hover:bg-purple-600 text-white text-xs font-black disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex-1 py-2 rounded-xl bg-blue-600/90 hover:bg-blue-600 text-white text-xs font-black disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isPlacingBet ? 'Placing...' : `Bet ${betAmount} ${currencySymbol}`}
                     </button>
@@ -1733,7 +1733,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                 <path
                   d={chartPath}
                   fill="none"
-                  stroke="#00FF9D"
+                  stroke="#3B82F6"
                   strokeWidth="12"
                   strokeOpacity="0.2"
                   strokeLinecap="round"
@@ -1742,7 +1742,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                 <path
                   d={chartPath}
                   fill="none"
-                  stroke="#00FF9D"
+                  stroke="#3B82F6"
                   strokeWidth="3"
                   strokeLinecap="round"
                 />
@@ -1752,7 +1752,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                   cx={scales.tipX}
                   cy={scales.yScale(currentPrice)}
                   r="5"
-                  fill="#00FF9D"
+                  fill="#3B82F6"
                   stroke="#ffffff"
                   strokeWidth="2"
                 />
@@ -1887,9 +1887,9 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
               setIsAssetDropdownOpen(!isAssetDropdownOpen);
             }}
             data-tour="asset-selector"
-            className="flex items-center gap-3 px-4 py-2 bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-purple-500/50 transition-all duration-300 group"
+            className="flex items-center gap-3 px-4 py-2 bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-blue-500/50 transition-all duration-300 group"
           >
-            <div className={`w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden ${isAssetDropdownOpen ? 'bg-purple-500 text-white' : 'bg-white/5 text-purple-400'}`}>
+            <div className={`w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden ${isAssetDropdownOpen ? 'bg-blue-500 text-white' : 'bg-white/5 text-blue-400'}`}>
               <AssetIcon
                 src={currentAssetConfig.logo}
                 asset={selectedAsset}
@@ -1919,7 +1919,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
               <button
                 key={asset}
                 onClick={() => setSelectedAsset(asset)}
-                className={`px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider border ${selectedAsset === asset ? 'bg-purple-500/30 border-purple-500/40 text-white' : 'bg-black/50 border-white/15 text-white/70 hover:text-white'}`}
+                className={`px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider border ${selectedAsset === asset ? 'bg-blue-500/30 border-blue-500/40 text-white' : 'bg-black/50 border-white/15 text-white/70 hover:text-white'}`}
               >
                 {asset}
               </button>
@@ -1943,7 +1943,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
               <motion.div
                 animate={{ opacity: [0.4, 1, 0.4] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="w-1.5 h-1.5 rounded-full bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.8)]"
+                className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]"
               />
               <span className="text-[9px] text-gray-400 font-black tracking-[0.2em] uppercase">
                 Powered by Pyth Hermes
@@ -2138,7 +2138,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                 placeholder="Search assets..."
                 value={assetSearchQuery}
                 onChange={(e) => setAssetSearchQuery(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl py-2 pl-10 pr-4 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 transition-all font-medium"
+                className="w-full bg-white/5 border border-white/10 rounded-xl py-2 pl-10 pr-4 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-all font-medium"
               />
             </div>
 
@@ -2148,7 +2148,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                 <button
                   key={cat}
                   onClick={() => setActiveAssetCategory(cat)}
-                  className={`flex-1 py-1.5 px-1 rounded-lg text-[9px] font-black tracking-tighter transition-all ${activeAssetCategory === cat ? 'bg-purple-500 text-white shadow-lg' : 'text-gray-500 hover:text-gray-300'}`}
+                  className={`flex-1 py-1.5 px-1 rounded-lg text-[9px] font-black tracking-tighter transition-all ${activeAssetCategory === cat ? 'bg-blue-500 text-white shadow-lg' : 'text-gray-500 hover:text-gray-300'}`}
                 >
                   {cat}
                 </button>
@@ -2169,7 +2169,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                     className={`
                       flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all duration-200 group
                       ${selectedAsset === asset
-                        ? 'bg-purple-500/20 border border-purple-500/30'
+                        ? 'bg-blue-500/20 border border-blue-500/30'
                         : 'hover:bg-white/5 border border-transparent'
                       }
                     `}
@@ -2202,7 +2202,7 @@ export const LiveChart: React.FC<LiveChartProps> = ({ betAmount, setBetAmount })
                       {watchlist.includes(asset) ? '★' : '☆'}
                     </span>
                     {selectedAsset === asset && (
-                      <div className="w-1.5 h-1.5 rounded-full bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,1)]" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,1)]" />
                     )}
                   </button>
                 ))

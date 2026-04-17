@@ -66,7 +66,7 @@ export const initializeStore = async (): Promise<void> => {
     };
 
 
-    console.log("BYNOMO store initialized successfully");
+    console.log("CHARLI3OPTION store initialized successfully");
   } catch (error) {
     console.error("Error initializing store:", error);
   }

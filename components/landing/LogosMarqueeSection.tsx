@@ -18,35 +18,25 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 const baseChainLogos: LogoItem[] = [
+  { key: 'ADA', src: '/logos/cardano-ada-logo.png', alt: 'Cardano' },
   { key: 'BNB', src: '/logos/bnb-bnb-logo.png', alt: 'BNB' },
   { key: 'PUSH', src: '/logos/push-logo.png', alt: 'Push Chain' },
   { key: 'SOMNIA', src: '/logos/somnia.jpg', alt: 'Somnia' },
   { key: 'SOL', src: '/logos/solana-sol-logo.png', alt: 'Solana' },
   { key: 'SUI', src: '/logos/sui-logo.png', alt: 'Sui' },
   { key: 'XLM', src: '/logos/stellar-xlm-logo.png', alt: 'Stellar' },
-  { key: 'XTZ', src: '/logos/tezos-xtz-logo.png', alt: 'Tezos' },
   { key: 'NEAR', src: '/logos/near.png', alt: 'NEAR' },
-  { key: 'STRK', src: '/logos/starknet-strk-logo.svg', alt: 'Starknet' },
 ];
 
 // DEX/tooling logos currently available in `public/logos`
 const baseDexToolLogos: LogoItem[] = [
+  { key: 'Charli3', src: '/logos/cardano-ada-logo.png', alt: 'Charli3 Oracle' }, // Using Cardano logo as placeholder for Charli3
   { key: 'CoinMarketCap', src: '/logos/cmc.png', alt: 'CoinMarketCap' },
   { key: 'CoinGecko', src: '/logos/coingecko-logo.png', alt: 'CoinGecko' },
-  { key: 'PancakeSwap', src: '/logos/pancakeswap-logo.png', alt: 'PancakeSwap' },
-  { key: 'Raydium', src: '/logos/Raydium.png', alt: 'Raydium' },
   { key: 'Dexscreener', src: '/logos/dexscreener.png', alt: 'Dexscreener' },
   { key: 'DexTools', src: '/logos/dextools.png', alt: 'DexTools' },
   { key: 'BirdEye', src: '/logos/birdeye.png', alt: 'Birdeye' },
-  { key: 'Axiom', src: '/logos/axiom.jpeg', alt: 'Axiom' },
-  { key: 'BubbleMaps', src: '/logos/bubblemaps.png', alt: 'BubbleMaps' },
   { key: 'Gecko', src: '/logos/gecko.png', alt: 'GeckoTerminal' },
-  { key: 'GMGN', src: '/logos/gmgn.png', alt: 'GMGN' },
-  { key: 'Photon', src: '/logos/photon.png', alt: 'Photon' },
-  { key: 'RugCheck', src: '/logos/rugcheck.jpg', alt: 'RugCheck' },
-  { key: 'PumpFun', src: '/logos/pumpfun-logo.png', alt: 'Pump.fun' },
-  { key: 'Meteora', src: '/logos/meteora-logo.png', alt: 'Meteora' },
-  { key: 'Jupiter', src: '/logos/jupiter.jpg', alt: 'Jupiter' },
 ];
 
 function MarqueeRow({
@@ -91,11 +81,11 @@ export default function LogosMarqueeSection() {
         <div className="logos-marquee-header">
           <div className="logos-marquee-kicker">
             <span className="logos-marquee-kicker-dot" />
-            Supported Networks
+            Oracle Powered Networks
           </div>
-          <h2 className="logos-marquee-title">Chains + DEX ecosystem</h2>
+          <h2 className="logos-marquee-title">Cardano + Ecosystem</h2>
           <p className="logos-marquee-subtitle">
-            BYNOMO is built to connect multiple on-chain networks and integrate with popular DEX tooling.
+            CHARLI3OPTION is built to leverage the Charli3 Oracle on Cardano while maintaining cross-chain visibility.
           </p>
         </div>
 

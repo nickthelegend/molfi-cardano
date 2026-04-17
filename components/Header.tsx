@@ -46,14 +46,14 @@ export function Header() {
                     <motion.span
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
-                        className="text-xl sm:text-2xl font-black tracking-tighter sm:tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-400 to-white cursor-pointer select-none"
+                        className="text-xl sm:text-2xl font-black tracking-tighter sm:tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-400 to-white cursor-pointer select-none"
                         style={{ fontFamily: 'var(--font-orbitron)' }}
                     >
-                        BYNOMO
+                        CHARLI3
                     </motion.span>
                 </Link>
                 {demoActivated && (
-                    <span className="text-[8px] font-mono text-emerald-400 border border-emerald-400/30 px-2 py-0.5 rounded bg-emerald-400/5 animate-pulse uppercase tracking-widest">
+                    <span className="text-[8px] font-mono text-blue-400 border border-blue-400/30 px-2 py-0.5 rounded bg-blue-400/5 animate-pulse uppercase tracking-widest">
                         Demo Activated
                     </span>
                 )}
@@ -67,26 +67,26 @@ export function Header() {
                             href="https://www.futard.io/launch/2aJ7mzSagAVYr1hYFgJAYHCoDLbvkjTtRRe44knWidRc"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-teal-400/80 hover:text-teal-300 transition-colors"
+                            className="inline-flex items-center gap-1 text-blue-400/80 hover:text-blue-300 transition-colors"
                         >
-                            <span className="inline-block w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+                            <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
                             Fundraise
                         </a>
-                        <a href="https://bags.fm/apps/067c4ea3-94c8-47b7-b0c2-d80029f7fed8" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Bags</a>
-                        <a href="https://linktr.ee/bynomo.fun" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Linktree</a>
-                        <a href="https://x.com/bynomofun" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">X</a>
-                        <a href="https://t.me/bynomo" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Telegram</a>
-                        <a href="https://discord.gg/5MAHQpWZ7b" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Discord</a>
+                        <a href="https://bags.fm/apps/charli3-option" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Bags</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Linktree</a>
+                        <a href="https://x.com/charli3option" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">X</a>
+                        <a href="https://t.me/charli3option" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Telegram</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Discord</a>
                     </div>
                 )}
 
                 {pathname !== '/' && accessCode !== null && (
                     <button
                         onClick={activateDemoMode}
-                        className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 rounded-full transition-all group"
+                        className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-full transition-all group"
                     >
-                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                        <span className="text-[9px] font-black uppercase tracking-widest text-emerald-400/80 group-hover:text-emerald-400">
+                        <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
+                        <span className="text-[9px] font-black uppercase tracking-widest text-blue-400/80 group-hover:text-blue-400">
                             Demo Mode
                         </span>
                     </button>

@@ -133,8 +133,8 @@ export default function WaitlistPage() {
                                     🎉
                                 </span>
                                 <span className="text-[10px] sm:text-sm font-semibold text-white/80">
-                                    Bynomo is accepted for{' '}
-                                    <span className="font-black text-emerald-400 text-xs sm:text-base" style={{ textShadow: '0 0 20px rgba(52,211,153,0.4)' }}>
+                                    Charli3Option is accepted for{' '}
+                                    <span className="font-black text-orange-400 text-xs sm:text-base" style={{ textShadow: '0 0 20px rgba(249,115,22,0.4)' }}>
                                         $4M Bagsapp Funding
                                     </span>
                                 </span>
@@ -143,9 +143,9 @@ export default function WaitlistPage() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     tabIndex={i > 0 ? -1 : undefined}
-                                    className="pointer-events-auto group inline-flex items-center gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-bold text-black transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 shrink-0"
-                                    style={{ background: 'linear-gradient(135deg, #34d399, #10b981)' }}
-                                    aria-label="View Bynomo on Bags.fm (opens in new tab)"
+                                    className="pointer-events-auto group inline-flex items-center gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-bold text-black transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300 shrink-0"
+                                    style={{ background: 'linear-gradient(135deg, #f97316, #ea580c)' }}
+                                    aria-label="View Charli3Option on Bags.fm (opens in new tab)"
                                 >
                                     View on Bags.fm
                                     <span className="group-hover:translate-x-0.5 transition-transform inline-block" aria-hidden>
@@ -162,17 +162,17 @@ export default function WaitlistPage() {
                                     📘
                                 </span>
                                 <span className="text-[10px] sm:text-sm font-semibold text-white/80">
-                                    Bynomo Litepaper is now{' '}
-                                    <span className="font-black text-emerald-300 text-xs sm:text-base" style={{ textShadow: '0 0 20px rgba(52,211,153,0.35)' }}>
+                                    Charli3Option Litepaper is now{' '}
+                                    <span className="font-black text-blue-300 text-xs sm:text-base" style={{ textShadow: '0 0 20px rgba(37,99,235,0.35)' }}>
                                         LIVE
                                     </span>
                                 </span>
                                 <Link
                                     href="/litepaper"
                                     tabIndex={i > 0 ? -1 : undefined}
-                                    className="pointer-events-auto group inline-flex items-center gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-bold text-black transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 shrink-0"
-                                    style={{ background: 'linear-gradient(135deg, #6ee7b7, #34d399)' }}
-                                    aria-label="Open Bynomo litepaper"
+                                    className="pointer-events-auto group inline-flex items-center gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-bold text-black transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 shrink-0"
+                                    style={{ background: 'linear-gradient(135deg, #60a5fa, #2563eb)' }}
+                                    aria-label="Open Charli3Option litepaper"
                                 >
                                     Open Litepaper
                                     <span className="group-hover:translate-x-0.5 transition-transform inline-block" aria-hidden>
@@ -189,8 +189,8 @@ export default function WaitlistPage() {
                                     🚀
                                 </span>
                                 <span className="text-[10px] sm:text-sm font-semibold text-white/80">
-                                    Bynomo is fundraising on{' '}
-                                    <span className="font-black text-emerald-300 text-xs sm:text-base" style={{ textShadow: '0 0 20px rgba(52,211,153,0.35)' }}>
+                                    Charli3Option is fundraising on{' '}
+                                    <span className="font-black text-orange-300 text-xs sm:text-base" style={{ textShadow: '0 0 20px rgba(249,115,22,0.35)' }}>
                                         Futard.io
                                     </span>
                                 </span>
@@ -199,9 +199,9 @@ export default function WaitlistPage() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     tabIndex={i > 0 ? -1 : undefined}
-                                    className="pointer-events-auto group inline-flex items-center gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-bold text-black transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 shrink-0"
-                                    style={{ background: 'linear-gradient(135deg, #5eead4, #2dd4bf)' }}
-                                    aria-label="View Bynomo fundraising launch on Futard (opens in new tab)"
+                                    className="pointer-events-auto group inline-flex items-center gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-bold text-black transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300 shrink-0"
+                                    style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)' }}
+                                    aria-label="View Charli3Option fundraising launch on Futard (opens in new tab)"
                                 >
                                     View launch
                                     <span className="group-hover:translate-x-0.5 transition-transform inline-block" aria-hidden>
@@ -238,7 +238,7 @@ export default function WaitlistPage() {
                     lineThickness={1}
                     linesColor="#14141a"
                     gridScale={0.1}
-                    scanColor="#FF9FFC"
+                    scanColor="#2563EB"
                     scanOpacity={0.03}
                     scanDuration={16.0}
                     enablePost
@@ -270,7 +270,7 @@ export default function WaitlistPage() {
                             }}
                             className="flex flex-wrap lg:flex-nowrap justify-center lg:justify-start"
                         >
-                            {Array.from("BYNOMO").map((letter, index) => (
+                            {Array.from("CHARLI3").map((letter, index) => (
                                 <motion.h1
                                     key={index}
                                     variants={{
@@ -304,11 +304,11 @@ export default function WaitlistPage() {
                     >
                         <Link
                             href="/litepaper"
-                            className="group inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-400/15 px-4 py-2 text-[10px] sm:text-xs font-black uppercase tracking-[0.18em] text-emerald-100 shadow-[0_0_35px_-12px_rgba(52,211,153,0.75)] hover:bg-emerald-400/25 transition-colors"
-                            aria-label="Open Bynomo litepaper"
+                            className="group inline-flex items-center gap-2 rounded-full border border-blue-300/40 bg-blue-400/15 px-4 py-2 text-[10px] sm:text-xs font-black uppercase tracking-[0.18em] text-blue-100 shadow-[0_0_35px_-12px_rgba(37,99,235,0.75)] hover:bg-blue-400/25 transition-colors"
+                            aria-label="Open Charli3Option litepaper"
                         >
-                            <span className="inline-block h-2 w-2 rounded-full bg-emerald-300 animate-pulse" />
-                            Bynomo Litepaper is now LIVE
+                            <span className="inline-block h-2 w-2 rounded-full bg-blue-300 animate-pulse" />
+                            Charli3Option Litepaper is now LIVE
                             <span className="group-hover:translate-x-0.5 transition-transform">↗</span>
                         </Link>
 
@@ -318,10 +318,10 @@ export default function WaitlistPage() {
                             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
                             className="text-2xl lg:text-5xl font-bold text-white tracking-tight"
                         >
-                            Predict the next tick.
+                            De-Fi Predictions, Charli3 Powered.
                         </motion.h2>
                         <p className="text-sm lg:text-base text-white/45 font-medium max-w-md leading-relaxed mx-auto lg:mx-0">
-                            BYNOMO is live — connect your wallet, fund your house balance, and trade multi-asset charts with oracle-backed prices.
+                            CHARLI3OPTION is live — connect your Cardano wallet, fund your balance, and trade multi-asset charts with Charli3 Oracle prices.
                         </p>
                         <button
                             type="button"
@@ -353,7 +353,7 @@ export default function WaitlistPage() {
                             How It Works
                         </div>
                         <h2 className="text-[1.65rem] leading-[1.05] min-[400px]:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white mb-4 sm:mb-6 uppercase px-1" style={{ fontFamily: 'var(--font-orbitron)' }}>
-                            How <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/20">Bynomo works</span>
+                            How <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/20">Charli3Option works</span>
                         </h2>
                         <p className="text-white/35 max-w-2xl mx-auto text-[11px] sm:text-sm font-bold uppercase tracking-wide sm:tracking-widest leading-relaxed px-2">
                             Connect, deposit, predict, and settle in a fast hybrid flow powered by oracle pricing and secure treasury rails.
@@ -434,7 +434,7 @@ export default function WaitlistPage() {
                     >
                         {testimonials.map((t, i) => (
                             <div key={i} className={`testimonial-card-premium ${i === activeIdx ? 'active' : ''}`}>
-                                <div className="text-purple-500 text-6xl font-serif mb-8 opacity-20">"</div>
+                                <div className="text-blue-500 text-6xl font-serif mb-8 opacity-20">"</div>
                                 <p className="text-xl italic text-white/60 mb-10 font-medium leading-relaxed">
                                     {t.content}
                                 </p>
@@ -446,7 +446,7 @@ export default function WaitlistPage() {
                                     />
                                     <div>
                                         <div className="font-black text-sm tracking-[0.2em] uppercase">{t.name}</div>
-                                        <div className="text-[10px] font-black uppercase tracking-[0.1em] text-purple-500/60 mt-1">{t.role}</div>
+                                        <div className="text-[10px] font-black uppercase tracking-[0.1em] text-blue-500/60 mt-1">{t.role}</div>
                                     </div>
                                 </div>
                             </div>
@@ -460,7 +460,7 @@ export default function WaitlistPage() {
                 <div className="section-content">
                     <div className="faq-grid">
                         <div className="faq-title-area">
-                            <div className="text-purple-500 font-black uppercase tracking-[0.4em] text-xs mb-8">FAQ</div>
+                            <div className="text-blue-500 font-black uppercase tracking-[0.4em] text-xs mb-8">FAQ</div>
                             <h2 className="text-6xl font-black tracking-tighter mb-8 leading-[0.9]">Frequently<br />asked<br />questions</h2>
                             <p className="text-white/30 text-lg font-medium max-w-sm">
                                 Can't find what you're looking for? Reach out to our community on Discord.
@@ -512,19 +512,19 @@ export default function WaitlistPage() {
 
             {/* FOOTER SECTION */}
             <footer className="py-24 px-10 border-t border-white/5 bg-black relative z-10 w-full overflow-hidden">
-                <div className="huge-footer-logo">BYNOMO</div>
+                <div className="huge-footer-logo">CHARLI3</div>
 
 
                 <div className="footer-meta">
                     <div className="footer-meta-item">2026 © All rights reserved</div>
 
                     <div className="footer-link-group">
-                        <a href="https://x.com/bynomofun" target="_blank" rel="noopener noreferrer" className="footer-meta-item">X / Twitter</a>
-                        <a href="https://linktr.ee/bynomo.fun" target="_blank" rel="noopener noreferrer" className="footer-meta-item">Linktree</a>
-                        <a href="https://github.com/AmaanSayyad/Bynomo" target="_blank" rel="noopener noreferrer" className="footer-meta-item">GitHub</a>
-                        <a href="https://t.me/bynomo" target="_blank" rel="noopener noreferrer" className="footer-meta-item">Telegram</a>
-                        <a href="https://discord.gg/5MAHQpWZ7b" target="_blank" rel="noopener noreferrer" className="footer-meta-item">Discord</a>
-                        <a href="https://bags.fm/apps/067c4ea3-94c8-47b7-b0c2-d80029f7fed8" target="_blank" rel="noopener noreferrer" className="footer-meta-item">Bags</a>
+                        <a href="https://x.com/charli3option" target="_blank" rel="noopener noreferrer" className="footer-meta-item">X / Twitter</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" className="footer-meta-item">Linktree</a>
+                        <a href="https://github.com/Charli3Option" target="_blank" rel="noopener noreferrer" className="footer-meta-item">GitHub</a>
+                        <a href="https://t.me/charli3option" target="_blank" rel="noopener noreferrer" className="footer-meta-item">Telegram</a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" className="footer-meta-item">Discord</a>
+                        <a href="https://bags.fm/apps/charli3-option" target="_blank" rel="noopener noreferrer" className="footer-meta-item">Bags</a>
                         <a
                             href="https://www.futard.io/launch/2aJ7mzSagAVYr1hYFgJAYHCoDLbvkjTtRRe44knWidRc"
                             target="_blank"

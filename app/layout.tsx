@@ -23,20 +23,16 @@ const orbitron = Orbitron({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://bynomo.fun'),
-  title: "Bynomo - Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
+  metadataBase: new URL('https://charli3option.fun'),
+  title: "Charli3Option - Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
   description:
-    "The first on-chain binary options trading dapp. Powered by oracle-backed price attestations and minimal-trust settlement.",
+    "The first Cardano-native binary options trading dapp. Powered by Charli3 oracle-backed price attestations and secure on-chain settlement.",
   keywords: [
     "binary options",
     "crypto trading",
-    "Pyth oracle",
-    "BNB",
-    "Solana",
-    "Sui",
-    "Stellar",
-    "Tezos",
-    "NEAR",
+    "Charli3 oracle",
+    "Cardano",
+    "ADA",
     "Web3",
     "prediction",
   ],
@@ -46,15 +42,15 @@ export const metadata: Metadata = {
     apple: "/overflowlogo.ico",
   },
   openGraph: {
-    title: "Bynomo — Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
+    title: "Charli3Option — Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
     description:
-      "The first on-chain binary options trading dapp with oracle-backed price attestations and minimal-trust settlement.",
-    images: [{ url: '/overflowlogo.png', width: 512, height: 512, alt: 'Bynomo' }],
+      "The first Cardano-native binary options trading dapp with Charli3 oracle-backed price attestations.",
+    images: [{ url: '/overflowlogo.png', width: 512, height: 512, alt: 'Charli3Option' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Bynomo — Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
-    description: "Trade binary options with oracle-bound resolution and minimal trust.",
+    title: "Charli3Option — Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
+    description: "Trade binary options with Charli3 oracle-bound resolution on Cardano.",
     images: ['/overflowlogo.png'],
   },
 };

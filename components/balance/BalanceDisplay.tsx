@@ -191,7 +191,7 @@ export const BalanceDisplay: React.FC = () => {
         <div className="p-3 space-y-2">
           {/* Header */}
           <div className="flex items-center justify-between">
-            <h3 className={`text-xs font-bold font-mono uppercase tracking-wider ${accountType === 'demo' ? 'text-yellow-400' : 'text-purple-400'
+            <h3 className={`text-xs font-bold font-mono uppercase tracking-wider ${accountType === 'demo' ? 'text-yellow-400' : 'text-blue-400'
               }`}>
               {accountType === 'demo' ? 'Practice Balance' : 'House Balance'}
             </h3>
@@ -206,7 +206,7 @@ export const BalanceDisplay: React.FC = () => {
                       setTimeout(() => fetchBalance(address!), 100);
                     }}
                     className={`px-2 py-0.5 rounded text-[8px] font-black uppercase transition-all ${(!selectedCurrency || selectedCurrency === 'SOL')
-                      ? 'bg-purple-500 text-white shadow-lg'
+                      ? 'bg-blue-500 text-white shadow-lg'
                       : 'text-white/40 hover:text-white/60'
                       }`}
                   >
@@ -218,11 +218,11 @@ export const BalanceDisplay: React.FC = () => {
                       setTimeout(() => fetchBalance(address!), 100);
                     }}
                     className={`px-2 py-0.5 rounded text-[8px] font-black uppercase transition-all ${selectedCurrency === 'BYNOMO'
-                      ? 'bg-purple-500 text-white shadow-lg'
+                      ? 'bg-blue-500 text-white shadow-lg'
                       : 'text-white/40 hover:text-white/60'
                       }`}
                   >
-                    BYNOMO
+                    CHARLI3
                   </button>
                 </div>
               )}
@@ -235,7 +235,7 @@ export const BalanceDisplay: React.FC = () => {
                       setTimeout(() => fetchBalance(address!), 100);
                     }}
                     className={`px-2 py-0.5 rounded text-[8px] font-black uppercase transition-all ${suiLedgerSymbol === 'SUI'
-                      ? 'bg-purple-500 text-white shadow-lg'
+                      ? 'bg-blue-500 text-white shadow-lg'
                       : 'text-white/40 hover:text-white/60'
                       }`}
                   >
@@ -247,7 +247,7 @@ export const BalanceDisplay: React.FC = () => {
                       setTimeout(() => fetchBalance(address!), 100);
                     }}
                     className={`px-2 py-0.5 rounded text-[8px] font-black uppercase transition-all ${suiLedgerSymbol === 'USDC'
-                      ? 'bg-purple-500 text-white shadow-lg'
+                      ? 'bg-blue-500 text-white shadow-lg'
                       : 'text-white/40 hover:text-white/60'
                       }`}
                   >
@@ -261,7 +261,7 @@ export const BalanceDisplay: React.FC = () => {
                 <button
                   onClick={handleRefresh}
                   disabled={!address || isLoading || isRefreshing}
-                  className="text-purple-400 hover:text-purple-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="text-blue-400 hover:text-blue-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   title="Refresh balance"
                 >
                   <svg
@@ -285,7 +285,7 @@ export const BalanceDisplay: React.FC = () => {
           {/* Available house credits + deposit / withdraw (all chains, including SOL native & BNB) */}
           <div className={`bg-gradient-to-br rounded-lg p-2.5 border ${accountType === 'demo'
             ? 'from-yellow-500/10 to-transparent border-yellow-500/30'
-            : 'from-purple-600/10 to-transparent border-purple-600/30'
+            : 'from-blue-600/10 to-transparent border-blue-600/30'
             }`}>
             <p className="text-gray-400 text-[10px] uppercase tracking-wider mb-0.5 font-mono">
               Available Credits
@@ -319,11 +319,11 @@ export const BalanceDisplay: React.FC = () => {
                     alt={currentSymbol}
                     className="w-4 h-4 object-contain"
                   />
-                  <p className={`text-xl font-bold font-mono ${accountType === 'demo' ? 'text-yellow-400' : 'text-purple-400'}`}>
+                  <p className={`text-xl font-bold font-mono ${accountType === 'demo' ? 'text-yellow-400' : 'text-blue-400'}`}>
                     {formattedBalance}
                   </p>
                 </div>
-                <span className={`text-sm font-mono ${accountType === 'demo' ? 'text-yellow-400/70' : 'text-purple-400/70'}`}>
+                <span className={`text-sm font-mono ${accountType === 'demo' ? 'text-yellow-400/70' : 'text-blue-400/70'}`}>
                   {currentSymbol}
                 </span>
               </div>

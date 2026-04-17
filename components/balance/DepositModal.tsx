@@ -200,7 +200,7 @@ export const DepositModal: React.FC<DepositModalProps> = ({
 
         const rpcUrl = process.env.NEXT_PUBLIC_TEZOS_RPC_URL || 'https://rpc.tzkt.io/mainnet';
         const wallet = new BeaconWallet({
-          name: "BYNOMO",
+          name: "CHARLI3OPTION",
           preferredNode: rpcUrl,
           network: {
             type: NetworkType.MAINNET,
@@ -428,7 +428,7 @@ export const DepositModal: React.FC<DepositModalProps> = ({
                 onClick={() => { setSelectedCurrency(tok); setAmount(''); setError(null); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border text-xs font-black uppercase tracking-widest transition-colors ${
                   suiToken === tok
-                    ? 'border-[#00f5ff]/60 bg-[#00f5ff]/10 text-[#00f5ff]'
+                    ? 'border-blue-500/60 bg-blue-500/10 text-blue-400'
                     : 'border-white/10 bg-white/[0.03] text-white/30 hover:text-white/60'
                 }`}
               >
@@ -443,14 +443,14 @@ export const DepositModal: React.FC<DepositModalProps> = ({
           </div>
         )}
 
-        <div className="bg-gradient-to-br from-[#00f5ff]/10 to-purple-500/10 border border-[#00f5ff]/30 rounded-lg p-3 relative overflow-hidden">
-          <div className="absolute top-0 right-0 px-2 py-0.5 bg-[#00f5ff]/20 text-[#00f5ff] text-[8px] font-bold uppercase tracking-tighter rounded-bl-lg">
+        <div className="bg-gradient-to-br from-blue-500/10 to-orange-500/10 border border-blue-500/30 rounded-lg p-3 relative overflow-hidden">
+          <div className="absolute top-0 right-0 px-2 py-0.5 bg-blue-500/20 text-blue-400 text-[8px] font-bold uppercase tracking-tighter rounded-bl-lg">
             {networkName}
           </div>
           <p className="text-gray-400 text-[10px] uppercase tracking-wider mb-1 font-mono">
             Wallet Balance
           </p>
-          <p className="text-[#00f5ff] text-xl font-bold font-mono flex items-center gap-2">
+          <p className="text-blue-400 text-xl font-bold font-mono flex items-center gap-2">
             {network === 'SUI' && suiToken === 'USDC' && <img src="/logos/usdc-logo.png" alt="USDC" className="w-5 h-5" />}
             {network === 'SUI' && suiToken === 'SUI' && <img src="/sui-logo.png" alt="SUI" className="w-5 h-5 rounded-full" />}
             {network === 'XTZ' && <img src="/logos/tezos-xtz-logo.png" alt="XTZ" className="w-5 h-5" />}
@@ -458,7 +458,7 @@ export const DepositModal: React.FC<DepositModalProps> = ({
             {network === 'SOMNIA' && <img src="/logos/somnia.jpg" alt="SOMNIA" className="w-5 h-5" />}
             {network === 'ZG' && <img src="/logos/0g.png" alt="0G" className="w-5 h-5" onError={(e) => { (e.target as HTMLImageElement).src = '/logos/ethereum-eth-logo.png'; }} />}
             {network === 'OCT' && <img src="/logos/onechain.png" alt="OCT" className="w-5 h-5" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
-            {currencySymbol === 'BYNOMO' ? <img src="/overflowlogo.png" alt="BYNOMO" className="w-5 h-5" /> : (network === 'SOL' && <img src="/logos/solana-sol-logo.png" alt="SOL" className="w-5 h-5" />)}
+            {currencySymbol === 'BYNOMO' ? <img src="/overflowlogo.png" alt="CHARLI3" className="w-5 h-5" /> : (network === 'SOL' && <img src="/logos/solana-sol-logo.png" alt="SOL" className="w-5 h-5" />)}
             {network === 'XLM' && <img src="/logos/stellar-xlm-logo.png" alt="XLM" className="w-5 h-5" />}
             {network === 'NEAR' && <img src="/logos/near.png" alt="NEAR" className="w-5 h-5" />}
             {network === 'STRK' && <img src="/logos/starknet-strk-logo.svg" alt="STRK" className="w-5 h-5" />}
@@ -481,9 +481,9 @@ export const DepositModal: React.FC<DepositModalProps> = ({
               className={`
                 w-full px-4 py-3 bg-black/50 border rounded-lg text-lg
                 text-white font-mono
-                focus:outline-none focus:ring-1 focus:ring-[#00f5ff]
+                focus:outline-none focus:ring-1 focus:ring-blue-500
                 disabled:opacity-50 disabled:cursor-not-allowed
-                ${error ? 'border-red-500' : 'border-[#00f5ff]/30'}
+                ${error ? 'border-red-500' : 'border-blue-500/30'}
               `}
             />
             <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-mono">
@@ -495,7 +495,7 @@ export const DepositModal: React.FC<DepositModalProps> = ({
             <button
               onClick={handleMaxClick}
               disabled={isLoading}
-              className="text-[10px] text-[#00f5ff] hover:text-cyan-400 font-mono disabled:opacity-50 transition-colors uppercase tracking-wider"
+              className="text-[10px] text-blue-400 hover:text-blue-300 font-mono disabled:opacity-50 transition-colors uppercase tracking-wider"
             >
               Use Max
             </button>
@@ -512,8 +512,8 @@ export const DepositModal: React.FC<DepositModalProps> = ({
                 px-2 py-2 rounded border font-mono text-xs
                 transition-all duration-200
                 ${amount === quickAmount.toString()
-                  ? 'bg-[#00f5ff]/20 border-[#00f5ff] text-[#00f5ff] shadow-[0_0_10px_rgba(0,245,255,0.3)]'
-                  : 'bg-black/30 border-[#00f5ff]/30 text-gray-300 hover:border-[#00f5ff] hover:text-[#00f5ff]'
+                  ? 'bg-blue-500/20 border-blue-500 text-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.3)]'
+                  : 'bg-black/30 border-blue-500/30 text-gray-300 hover:border-blue-500 hover:text-blue-400'
                 }
                 disabled:opacity-50 disabled:cursor-not-allowed
               `}

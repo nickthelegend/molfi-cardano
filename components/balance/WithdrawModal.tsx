@@ -142,7 +142,7 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
 
       if (isEvmLike) {
         signedAt = Date.now();
-        const message = `BYNOMO withdrawal authorization\naddress:${address}\namount:${withdrawAmount.toFixed(8)}\ncurrency:${currencySymbol}\nsignedAt:${signedAt}`;
+        const message = `CHARLI3OPTION withdrawal authorization\naddress:${address}\namount:${withdrawAmount.toFixed(8)}\ncurrency:${currencySymbol}\nsignedAt:${signedAt}`;
 
         if (walletClient) {
           // MetaMask / any wagmi-connected wallet (works for BNB, PUSH, SOMNIA, ZG)
@@ -167,7 +167,7 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
       } else if (network === 'APT') {
         if (!isAptosConnected) throw new Error('Aptos wallet not connected');
         signedAt = Date.now();
-        const message = `BYNOMO withdrawal authorization\naddress:${address}\namount:${withdrawAmount.toFixed(8)}\ncurrency:APT\nsignedAt:${signedAt}`;
+        const message = `CHARLI3OPTION withdrawal authorization\naddress:${address}\namount:${withdrawAmount.toFixed(8)}\ncurrency:APT\nsignedAt:${signedAt}`;
         
         toast.info('Please sign the withdrawal authorization message in your Aptos wallet...');
         
@@ -236,7 +236,7 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
                 onClick={() => { setSelectedCurrency(tok); setAmount(''); setError(null); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border text-xs font-black uppercase tracking-widest transition-colors ${
                   suiToken === tok
-                    ? 'border-[#FF006E]/60 bg-[#FF006E]/10 text-[#FF006E]'
+                    ? 'border-orange-500/60 bg-orange-500/10 text-orange-400'
                     : 'border-white/10 bg-white/[0.03] text-white/30 hover:text-white/60'
                 }`}
               >
@@ -251,21 +251,21 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
           </div>
         )}
 
-        <div className="bg-gradient-to-br from-[#FF006E]/10 to-purple-500/10 border border-[#FF006E]/30 rounded-lg p-3 relative overflow-hidden">
-          <div className="absolute top-0 right-0 px-2 py-0.5 bg-[#FF006E]/20 text-[#FF006E] text-[8px] font-bold uppercase tracking-tighter rounded-bl-lg">
+        <div className="bg-gradient-to-br from-orange-500/10 to-blue-500/10 border border-orange-500/30 rounded-lg p-3 relative overflow-hidden">
+          <div className="absolute top-0 right-0 px-2 py-0.5 bg-orange-500/20 text-orange-400 text-[8px] font-bold uppercase tracking-tighter rounded-bl-lg">
             {networkName}
           </div>
           <p className="text-gray-400 text-[10px] uppercase tracking-wider mb-1 font-mono">
             Available to Withdraw
           </p>
-          <p className="text-[#FF006E] text-xl font-bold font-mono flex items-center gap-2">
+          <p className="text-orange-400 text-xl font-bold font-mono flex items-center gap-2">
             {network === 'SUI' && suiToken === 'USDC' && <img src="/logos/usdc-logo.png" alt="USDC" className="w-5 h-5" />}
             {network === 'SUI' && suiToken === 'SUI' && <img src="/sui-logo.png" alt="SUI" className="w-5 h-5 rounded-full" />}
             {network === 'XTZ' && <img src="/logos/tezos-xtz-logo.png" alt="XTZ" className="w-5 h-5" />}
             {network === 'BNB' && <img src="/logos/bnb-bnb-logo.png" alt="BNB" className="w-5 h-5" />}
             {network === 'SOMNIA' && <img src="/logos/somnia.jpg" alt="SOMNIA" className="w-5 h-5" />}
             {network === 'ZG' && <img src="/logos/0g.png" alt="0G" className="w-5 h-5" onError={(e) => { (e.target as HTMLImageElement).src = '/logos/ethereum-eth-logo.png'; }} />}
-            {currencySymbol === 'BYNOMO' ? <img src="/overflowlogo.png" alt="BYNOMO" className="w-5 h-5" /> : (network === 'SOL' && <img src="/logos/solana-sol-logo.png" alt="SOL" className="w-5 h-5" />)}
+            {currencySymbol === 'BYNOMO' ? <img src="/overflowlogo.png" alt="CHARLI3" className="w-5 h-5" /> : (network === 'SOL' && <img src="/logos/solana-sol-logo.png" alt="SOL" className="w-5 h-5" />)}
             {network === 'XLM' && <img src="/logos/stellar-xlm-logo.png" alt="XLM" className="w-5 h-5" />}
             {network === 'NEAR' && <img src="/logos/near.png" alt="NEAR" className="w-5 h-5" />}
             {network === 'STRK' && <img src="/logos/starknet-strk-logo.svg" alt="STRK" className="w-5 h-5" />}
@@ -290,9 +290,9 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
               className={`
                 w-full px-4 py-3 bg-black/50 border rounded-lg text-lg
                 text-white font-mono
-                focus:outline-none focus:ring-1 focus:ring-[#FF006E]
+                focus:outline-none focus:ring-1 focus:ring-orange-500
                 disabled:opacity-50 disabled:cursor-not-allowed
-                ${error ? 'border-red-500' : 'border-[#FF006E]/30'}
+                ${error ? 'border-red-500' : 'border-orange-500/30'}
               `}
             />
             <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-mono">
@@ -304,7 +304,7 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
             <button
               onClick={handleMaxClick}
               disabled={isLoading || houseBalance === 0}
-              className="text-[10px] text-[#FF006E] hover:text-[#FF006E]/80 font-mono disabled:opacity-50 transition-colors uppercase tracking-wider"
+              className="text-[10px] text-orange-400 hover:text-orange-300 font-mono disabled:opacity-50 transition-colors uppercase tracking-wider"
             >
               Withdraw All
             </button>

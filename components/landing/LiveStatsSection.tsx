@@ -284,8 +284,8 @@ export default function LiveStatsSection() {
       {/* Background ambiance */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <div className="absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-blue-600/[0.04] blur-[140px]" />
-        <div className="absolute -bottom-40 left-0 h-[400px] w-[500px] rounded-full bg-purple-600/[0.04] blur-[120px]" />
-        <div className="absolute -bottom-40 right-0 h-[400px] w-[500px] rounded-full bg-emerald-600/[0.03] blur-[120px]" />
+        <div className="absolute -bottom-40 left-0 h-[400px] w-[500px] rounded-full bg-orange-600/[0.04] blur-[120px]" />
+        <div className="absolute -bottom-40 right-0 h-[400px] w-[500px] rounded-full bg-blue-600/[0.03] blur-[120px]" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 py-28 sm:px-10 lg:py-36">
@@ -308,14 +308,14 @@ export default function LiveStatsSection() {
           >
             Platform{' '}
             <span
-              className="bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent"
+              className="bg-gradient-to-r from-blue-400 via-orange-400 to-blue-600 bg-clip-text text-transparent"
               style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
             >
               Intelligence
             </span>
           </h2>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/45">
-            Real-time metrics sourced directly from the BYNOMO protocol. Every number is backed by on-chain data.
+            Real-time metrics sourced directly from the CHARLI3OPTION protocol. Every number is backed by on-chain data.
           </p>
         </motion.div>
 
