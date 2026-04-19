@@ -13,37 +13,36 @@ export const WalletConnect: React.FC = () => {
   const [address, setAddress] = useState<string>('');
   const [isOpen, setIsOpen] = useState(false);
 
-  // Still maintaining legacy store for layout compatibility if needed
-  const { setAddress: setStoreAddress, setIsConnected } = useOverflowStore();
+  const { setAddress: setStoreAddress, setIsConnected, setNetwork, setWalletBalance } = useOverflowStore();
 
   useEffect(() => {
     async function loadWalletData() {
       if (connected && wallet) {
         try {
-          // Preprod network check
-          const networkId = await wallet.getNetworkId();
-          if (networkId !== 0) {
-            console.warn('Please switch your wallet to Preprod testnet.');
-          }
-
           const changeAddress = await wallet.getChangeAddress();
           setAddress(changeAddress);
           setStoreAddress(changeAddress);
           setIsConnected(true);
+          setNetwork('CARDANO');
 
-          const lovelaceBalance = await wallet.getLovelace();
-          setBalance((Number(lovelaceBalance) / 1_000_000).toFixed(2));
+          const lovelace = await wallet.getLovelace();
+          const adaBalance = Number(lovelace) / 1_000_000;
+          setBalance(adaBalance.toFixed(2));
+          setWalletBalance(adaBalance);
         } catch (error) {
           console.error('Error fetching wallet data:', error);
         }
       } else {
+        setAddress('');
         setStoreAddress(null);
         setIsConnected(false);
+        setNetwork(null);
+        setWalletBalance(0);
       }
     }
 
     loadWalletData();
-  }, [connected, wallet, setStoreAddress, setIsConnected]);
+  }, [connected, wallet, setStoreAddress, setIsConnected, setNetwork, setWalletBalance]);
 
   const truncateAddress = (addr: string) => {
     if (!addr) return '';
@@ -60,12 +59,12 @@ export const WalletConnect: React.FC = () => {
           <div className="w-6 h-6 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/50">
             <Wallet className="w-3.5 h-3.5 text-purple-400" />
           </div>
-          <div className="flex flex-col items-start px-1 hidden sm:flex">
+          <div className="hidden sm:flex flex-col items-start px-1">
             <span className="text-[10px] font-semibold text-purple-400 leading-none">{name}</span>
             <span className="text-[11px] text-gray-400 leading-none mt-0.5">{truncateAddress(address)}</span>
           </div>
           <div className="ml-2 font-mono text-sm font-bold tracking-tight">
-            {balance} <span className="text-purple-400 text-xs">tADA</span>
+            {balance} <span className="text-purple-400 text-xs">ADA</span>
           </div>
           <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </button>
@@ -116,9 +115,10 @@ export const WalletConnect: React.FC = () => {
               </button>
             ))
           ) : (
-             <div className="p-3 text-xs text-gray-400 text-center">
-               No Cardano wallets detected. Install Eternl or Nami.
-             </div>
+            <div className="p-3 text-xs text-gray-400 text-center">
+              No Cardano wallets detected.<br />
+              Install <a href="https://eternl.io" target="_blank" rel="noopener noreferrer" className="text-purple-400 underline">Eternl</a> or <a href="https://namiwallet.io" target="_blank" rel="noopener noreferrer" className="text-purple-400 underline">Nami</a>.
+            </div>
           )}
         </div>
       )}

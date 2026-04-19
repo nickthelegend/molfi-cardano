@@ -76,10 +76,12 @@ export default function ProfilePage() {
     } = useStore();
 
     const ledgerCurrencySymbol = useMemo(() => {
-        switch (network) {
+        const net = network as string;
+        switch (net) {
             case 'PUSH': return 'PC';
             case 'SOMNIA': return 'STT';
             case 'ZG': return '0G';
+            case 'CARDANO': return 'ADA';
             default: return 'BNB';
         }
     }, [network, selectedCurrency]);

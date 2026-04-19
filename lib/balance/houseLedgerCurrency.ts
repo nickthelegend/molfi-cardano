@@ -25,7 +25,9 @@ export function resolveHouseLedgerCurrency(params: {
                 ? '0G'
                 : network === 'INIT'
                   ? 'INIT'
-                  : network;
+                  : network === 'CARDANO'
+                    ? 'ADA'
+                    : network;
 
   const addr = params.userAddress;
   if (addr && (addr.endsWith('.near') || addr.endsWith('.testnet'))) {

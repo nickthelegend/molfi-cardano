@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
   /* Smaller dev cold compiles: tree-shake heavy barrel-export packages */
@@ -9,6 +10,23 @@ const nextConfig: NextConfig = {
       "recharts",
       "@tanstack/react-query",
     ],
+  },
+
+  /**
+   * libsodium-wrappers-sumo ships a broken ESM build that does
+   * `import e from "./libsodium-sumo.mjs"` but that file doesn't exist
+   * in its own dist folder. Force webpack to use the CJS build instead,
+   * which resolves correctly via require("libsodium-sumo").
+   */
+  webpack(config) {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "libsodium-wrappers-sumo": path.resolve(
+        __dirname,
+        "node_modules/libsodium-wrappers-sumo/dist/modules-sumo/libsodium-wrappers.js"
+      ),
+    };
+    return config;
   },
   typescript: {
     // Ignore TypeScript errors in near-docs folder during build

@@ -43,19 +43,22 @@ export const WalletInfo: React.FC = () => {
     network === 'PUSH' ? 'PC' :
       network === 'SOMNIA' ? 'STT' :
         network === 'ZG' ? '0G' :
-          'BNB';
+          network === 'CARDANO' ? 'ADA' :
+            'BNB';
 
   const networkName =
     network === 'PUSH' ? 'Push Chain' :
       network === 'SOMNIA' ? 'Somnia Testnet' :
         network === 'ZG' ? '0G Mainnet' :
-          'BNB Chain';
+          network === 'CARDANO' ? 'Cardano' :
+            'BNB Chain';
 
   const networkLogo =
     network === 'SOMNIA' ? '/logos/somnia.jpg' :
       network === 'PUSH' ? '/logos/push-logo.png' :
         network === 'ZG' ? '/logos/zg-logo.png' :
-          '/logos/bnb-bnb-logo.png';
+          network === 'CARDANO' ? '/logos/cardano-ada-logo.png' :
+            '/logos/bnb-bnb-logo.png';
 
   const balance = walletBalance.toFixed(4);
   const isLoading = false; // Store doesn't have isLoading for wallet balance yet, but fetch is fast

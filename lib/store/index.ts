@@ -14,11 +14,12 @@ import { HistoryState, createHistorySlice, restoreBetHistory } from "./historySl
 import { BalanceState, createBalanceSlice } from "./balanceSlice";
 import { ReferralState, createReferralSlice } from "./referralSlice";
 import { ProfileState, createProfileSlice } from "./profileSlice";
+import { OracleBlitzState, createOracleBlitzSlice } from "./oracleBlitzSlice";
 
 /**
  * Combined store type
  */
-export type OverflowStore = WalletState & GameState & HistoryState & BalanceState & ReferralState & ProfileState;
+export type OverflowStore = WalletState & GameState & HistoryState & BalanceState & ReferralState & ProfileState & OracleBlitzState;
 
 /**
  * Create the main Zustand store
@@ -30,7 +31,8 @@ export const useOverflowStore = create<OverflowStore>()((...args) => ({
   ...createHistorySlice(...args),
   ...createBalanceSlice(...args),
   ...createReferralSlice(...args),
-  ...createProfileSlice(...args)
+  ...createProfileSlice(...args),
+  ...createOracleBlitzSlice(...args)
 }));
 
 /**

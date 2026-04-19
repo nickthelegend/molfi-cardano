@@ -7,14 +7,16 @@
 
 import { StateCreator } from "zustand";
 
+export type SupportedNetwork = 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | 'CARDANO';
+
 export interface WalletState {
   // State
   address: string | null;
   walletBalance: number;
   isConnected: boolean;
   isConnecting: boolean;
-  network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null;
-  preferredNetwork: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null;
+  network: SupportedNetwork | null;
+  preferredNetwork: SupportedNetwork | null;
   selectedCurrency: string | null;
   error: string | null;
   isConnectModalOpen: boolean;
@@ -29,9 +31,10 @@ export interface WalletState {
   // Setters for wallet integration
   setAddress: (address: string | null) => void;
   setIsConnected: (connected: boolean) => void;
-  setNetwork: (network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null) => void;
-  setPreferredNetwork: (network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null) => void;
+  setNetwork: (network: SupportedNetwork | null) => void;
+  setPreferredNetwork: (network: SupportedNetwork | null) => void;
   setSelectedCurrency: (currency: string | null) => void;
+  setWalletBalance: (balance: number) => void;
 }
 
 /**
@@ -101,6 +104,8 @@ export const createWalletSlice: StateCreator<WalletState> = (set, get) => ({
         const bal = await getZGBalance(address);
         set({ walletBalance: bal });
       }
+      // CARDANO: balance is managed directly by WalletConnect via wallet.getLovelace()
+      // and set via setWalletBalance — no separate fetch needed here.
     } catch (error) {
       console.error("Error refreshing wallet balance:", error);
     }
@@ -122,11 +127,11 @@ export const createWalletSlice: StateCreator<WalletState> = (set, get) => ({
     set({ isConnected: connected });
   },
 
-  setNetwork: (network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null) => {
+  setNetwork: (network: SupportedNetwork | null) => {
     set({ network });
   },
 
-  setPreferredNetwork: (network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null) => {
+  setPreferredNetwork: (network: SupportedNetwork | null) => {
     set({ preferredNetwork: network });
     if (typeof window !== 'undefined') {
       if (network) {
@@ -143,5 +148,9 @@ export const createWalletSlice: StateCreator<WalletState> = (set, get) => ({
     if (isConnected && address) {
       get().refreshWalletBalance();
     }
-  }
+  },
+
+  setWalletBalance: (balance: number) => {
+    set({ walletBalance: balance });
+  },
 });

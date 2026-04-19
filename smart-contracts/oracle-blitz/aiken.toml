@@ -1,0 +1,13 @@
+name = "oracle-blitz"
+version = "1.0.0"
+description = "Oracle Blitz - 10 Minute ADA Prediction Market Smart Contract"
+license = "Apache-2.0"
+
+[repository]
+address = "https://github.com/molfi-fun/oracle-blitz"
+version = "1.0.0"
+
+dependencies = []
+
+[schema]
+path = "schema.json"
