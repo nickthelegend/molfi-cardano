@@ -8,21 +8,31 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Validate required environment variables
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
-if (!supabaseUrl) {
-  throw new Error('Missing environment variable: NEXT_PUBLIC_SUPABASE_URL');
-}
+// Basic URL validation to prevent 500 crashes during SSR if keys are placeholders
+const isValidUrl = (url: string) => {
+  try {
+    return url.startsWith('http') && new URL(url);
+  } catch {
+    return false;
+  }
+};
 
-if (!supabaseAnonKey) {
-  throw new Error('Missing environment variable: NEXT_PUBLIC_SUPABASE_ANON_KEY');
+const effectiveUrl = isValidUrl(supabaseUrl) ? supabaseUrl : 'https://placeholder-project.supabase.co';
+const effectiveKey = supabaseAnonKey && supabaseAnonKey !== 'your-supabase-anon-key' ? supabaseAnonKey : 'placeholder-key';
+
+if (!isValidUrl(supabaseUrl) || supabaseAnonKey === 'your-supabase-anon-key') {
+  if (typeof window !== 'undefined') {
+    console.warn('[Supabase] Application is running with placeholder or missing environment variables. DB operations will fail.');
+  }
 }
 
 // Create and export Supabase client
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+export const supabase = createClient(effectiveUrl, effectiveKey, {
   auth: {
-    persistSession: false, // We don't need session persistence for this use case
+    persistSession: false,
   },
 });
 

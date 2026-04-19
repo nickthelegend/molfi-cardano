@@ -29,36 +29,18 @@ async function executeTreasuryWithdrawal(
   if (normalizedCurrency === 'BNB') {
     const { transferBNBFromTreasury } = await import('@/lib/bnb/backend-client');
     withdrawTxHash = await transferBNBFromTreasury(userAddress, netWithdrawAmount);
-  } else if (normalizedCurrency === 'SOL' || normalizedCurrency === 'BYNOMO') {
-    if (normalizedCurrency === 'BYNOMO') {
-      const { transferTokenFromTreasury } = await import('@/lib/solana/backend-client');
-      const BYNOMO_MINT = 'Faw8wwB6MnyAm9xG3qeXgN1isk9agXBoaRZX9Ma8BAGS';
-      withdrawTxHash = await transferTokenFromTreasury(userAddress, netWithdrawAmount, BYNOMO_MINT);
-    } else {
-      const { transferSOLFromTreasury } = await import('@/lib/solana/backend-client');
-      withdrawTxHash = await transferSOLFromTreasury(userAddress, netWithdrawAmount);
-    }
-  } else if (normalizedCurrency === 'SUI') {
-    const { transferSUIFromTreasury } = await import('@/lib/sui/backend-client');
-    withdrawTxHash = await transferSUIFromTreasury(userAddress, netWithdrawAmount);
   } else if (normalizedCurrency === 'XLM') {
     const { transferXLMFromTreasury } = await import('@/lib/stellar/backend-client');
     withdrawTxHash = await transferXLMFromTreasury(userAddress, netWithdrawAmount);
-  } else if (normalizedCurrency === 'XTZ') {
-    const { transferXTZFromTreasury } = await import('@/lib/tezos/backend-client');
-    withdrawTxHash = await transferXTZFromTreasury(userAddress, netWithdrawAmount);
-  } else if (normalizedCurrency === 'NEAR') {
-    const { transferNEARFromTreasury } = await import('@/lib/near/backend-client');
-    withdrawTxHash = await transferNEARFromTreasury(userAddress, netWithdrawAmount);
-  } else if (normalizedCurrency === 'STRK') {
-    const { transferSTRKFromTreasury } = await import('@/lib/starknet/backend-client');
-    withdrawTxHash = await transferSTRKFromTreasury(userAddress, netWithdrawAmount);
   } else if (normalizedCurrency === 'PUSH' || normalizedCurrency === 'PC') {
     const { transferPUSHFromTreasury } = await import('@/lib/push/backend-client');
     withdrawTxHash = await transferPUSHFromTreasury(userAddress, netWithdrawAmount);
   } else if (normalizedCurrency === 'SOMNIA' || normalizedCurrency === 'STT') {
     const { transferSOMNIAFromTreasury } = await import('@/lib/somnia/backend-client');
     withdrawTxHash = await transferSOMNIAFromTreasury(userAddress, netWithdrawAmount);
+  } else if (normalizedCurrency === 'ADA') {
+    const { transferADAFromTreasury } = await import('@/lib/cardano/backend-client');
+    withdrawTxHash = await transferADAFromTreasury(userAddress, netWithdrawAmount);
   } else {
     throw new Error(`Unsupported currency for withdrawal: ${currency}`);
   }
@@ -77,7 +59,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json({ error: 'Invalid request id' }, { status: 400 });
     }
 
-    // Explicit column selection to avoid exposing sensitive future columns
     const { data: req, error: reqError } = await supabase
       .from('withdrawal_requests')
       .select('id, user_address, currency, amount, net_amount, fee_amount, requested_at, status, decided_by, tx_hash, signature, signed_at, created_at')
@@ -119,6 +100,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         return NextResponse.json({ error: 'Invalid withdrawal signature' }, { status: 401 });
       }
     }
+
 
     const addrVariants = walletAddressSearchVariants(userAddress);
 

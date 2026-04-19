@@ -1,5 +1,3 @@
-import type { Address } from 'viem';
-
 export interface ZGConfig {
   chainId: number;
   chainName: string;
@@ -10,7 +8,7 @@ export interface ZGConfig {
   };
   rpcUrls: string[];
   blockExplorerUrls: string[];
-  treasuryAddress: Address | `0x${string}` | string;
+  treasuryAddress: string;
 }
 
 export const zgMainnetConfig: ZGConfig = {

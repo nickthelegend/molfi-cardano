@@ -5,9 +5,6 @@ import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { useOverflowStore } from '@/lib/store';
 import { useToast } from '@/lib/hooks/useToast';
-import { usePrivy, useWallets } from '@privy-io/react-auth';
-import { useWalletClient, useAccount } from 'wagmi';
-import { useWallet as useAptosWallet } from '@aptos-labs/wallet-adapter-react';
 
 interface WithdrawModalProps {
   isOpen: boolean;
@@ -28,49 +25,13 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
 
   const { address, withdrawFunds, houseBalance, network, refreshWalletBalance, isConnected } = useOverflowStore();
   const toast = useToast();
-  const { wallets } = useWallets();
-  const { authenticated } = usePrivy();
-  const { data: walletClient } = useWalletClient();
-  const { connector } = useAccount();
 
-  // Aptos Hook
-  const { signMessage: signAptosMessage, connected: isAptosConnected } = useAptosWallet();
-
-  const selectedCurrency = useOverflowStore(state => state.selectedCurrency);
-  const setSelectedCurrency = useOverflowStore(state => state.setSelectedCurrency);
-  const suiToken = network === 'SUI' ? (selectedCurrency === 'USDC' ? 'USDC' : 'SUI') : null;
   const userTier = useOverflowStore(state => state.userTier);
   const feePercent = userTier === 'vip' ? 0.08 : userTier === 'standard' ? 0.09 : 0.10;
   const feeLabel = `${Math.round(feePercent * 100)}%`;
-  const currencySymbol =
-    network === 'SUI' ? (suiToken ?? 'SUI') :
-      network === 'SOL' ? (selectedCurrency || 'SOL') :
-        network === 'APT' ? 'APT' :
-          network === 'XLM' ? 'XLM' :
-            network === 'XTZ' ? 'XTZ' :
-              network === 'NEAR' ? 'NEAR' :
-                network === 'STRK' ? 'STRK' :
-                  network === 'PUSH' ? 'PC' :
-                    network === 'SOMNIA' ? 'STT' :
-                      network === 'OCT' ? 'OCT' :
-                        network === 'ZG' ? '0G' :
-                          network === 'INIT' ? 'INIT' :
-                            'BNB';
-
-  const networkName =
-    network === 'SUI' ? 'Sui Network' :
-      network === 'SOL' ? 'Solana' :
-        network === 'APT' ? 'Aptos Mainnet' :
-          network === 'XLM' ? 'Stellar' :
-            network === 'XTZ' ? 'Tezos' :
-              network === 'NEAR' ? 'NEAR Protocol' :
-                network === 'STRK' ? 'Starknet Mainnet' :
-                  network === 'PUSH' ? 'Push Chain' :
-                    network === 'SOMNIA' ? 'Somnia Testnet' :
-                      network === 'OCT' ? 'OneChain' :
-                        network === 'ZG' ? '0G Mainnet' :
-                          network === 'INIT' ? 'Initia Mainnet' :
-                            'BNB Chain';
+  
+  const currencySymbol = network || 'BNB';
+  const networkName = network ? `${network} Network` : 'Mainnet';
 
   // Reset state when modal opens/closes
   useEffect(() => {
@@ -136,80 +97,24 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
       const withdrawAmount = parseFloat(amount);
       toast.info('Processing withdrawal...');
 
-      let signature: string | undefined;
-      let signedAt: number | undefined;
-      const isEvmLike = network === 'BNB' || network === 'PUSH' || network === 'SOMNIA' || network === 'ZG';
-
-      if (isEvmLike) {
-        signedAt = Date.now();
-        const message = `CHARLI3OPTION withdrawal authorization\naddress:${address}\namount:${withdrawAmount.toFixed(8)}\ncurrency:${currencySymbol}\nsignedAt:${signedAt}`;
-
-        if (walletClient) {
-          // MetaMask / any wagmi-connected wallet (works for BNB, PUSH, SOMNIA, ZG)
-          signature = await walletClient.signMessage({ account: address as `0x${string}`, message });
-        } else if (connector && network === 'ZG') {
-          // Fallback: use wagmi connector provider for 0G signing
-          const connectorProvider = await connector.getProvider() as any;
-          const ethersModule = await import('ethers');
-          const signer = await new ethersModule.ethers.BrowserProvider(connectorProvider).getSigner();
-          signature = await signer.signMessage(message);
-        } else if (authenticated) {
-          // Privy embedded wallet fallback (BNB only)
-          const wallet = wallets.find((w) => w.address.toLowerCase() === address.toLowerCase());
-          if (!wallet) throw new Error('Wallet not found for signing');
-          const provider = await wallet.getEthereumProvider();
-          const ethersModule = await import('ethers');
-          const signer = await new ethersModule.ethers.BrowserProvider(provider).getSigner();
-          signature = await signer.signMessage(message);
-        } else {
-          throw new Error('Unable to sign withdrawal authorization message for this wallet');
-        }
-      } else if (network === 'APT') {
-        if (!isAptosConnected) throw new Error('Aptos wallet not connected');
-        signedAt = Date.now();
-        const message = `CHARLI3OPTION withdrawal authorization\naddress:${address}\namount:${withdrawAmount.toFixed(8)}\ncurrency:APT\nsignedAt:${signedAt}`;
-        
-        toast.info('Please sign the withdrawal authorization message in your Aptos wallet...');
-        
-        const response = await signAptosMessage({
-          message: message,
-          nonce: signedAt.toString(),
-        });
-        
-        signature = (response as any).signature;
-      }
-
       // Call the withdrawal store action (which calls the backend)
-      const result = await withdrawFunds(address, withdrawAmount, { signature, signedAt });
+      const result = await withdrawFunds(address, withdrawAmount);
 
       // Refresh balances
       refreshWalletBalance();
 
       const txHash = (result && (result as any).txHash) ? String((result as any).txHash) : 'PENDING';
       const status = result && (result as any).status;
-      const frequencyReview = result && (result as any).frequencyReview;
 
       if (status === 'pending') {
-        if (frequencyReview) {
-          toast.success('Your withdrawal request has been submitted for manual review due to high withdrawal frequency. An admin will process it shortly.');
-        } else {
-          toast.success('Withdrawal request submitted. Awaiting manual approval.');
-        }
+        toast.success('Your withdrawal request has been submitted for review.');
         if (onSuccess) onSuccess(withdrawAmount, txHash);
       } else {
-        if (process.env.NODE_ENV === 'development') {
-          console.log('Withdrawal successful:', txHash);
-        }
-        toast.success(
-          `Successfully withdrew ${withdrawAmount.toFixed(4)} ${currencySymbol}! Balance updated.`
-        );
+        toast.success(`Successfully withdrew ${withdrawAmount.toFixed(4)} ${currencySymbol}!`);
         if (onSuccess) onSuccess(withdrawAmount, txHash);
       }
       onClose();
     } catch (err: any) {
-      if (process.env.NODE_ENV === 'development') {
-        console.error('Withdrawal error:', err);
-      }
       const errorMessage = err.message || 'Failed to withdraw funds';
       setError(errorMessage);
       toast.error(errorMessage);
@@ -227,30 +132,6 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
       showCloseButton={!isLoading}
     >
       <div className="space-y-4">
-        {/* SUI token selector */}
-        {network === 'SUI' && (
-          <div className="flex gap-2">
-            {(['SUI', 'USDC'] as const).map(tok => (
-              <button
-                key={tok}
-                onClick={() => { setSelectedCurrency(tok); setAmount(''); setError(null); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border text-xs font-black uppercase tracking-widest transition-colors ${
-                  suiToken === tok
-                    ? 'border-orange-500/60 bg-orange-500/10 text-orange-400'
-                    : 'border-white/10 bg-white/[0.03] text-white/30 hover:text-white/60'
-                }`}
-              >
-                <img
-                  src={tok === 'SUI' ? '/sui-logo.png' : '/logos/usdc-logo.png'}
-                  alt={tok}
-                  className="w-4 h-4 rounded-full"
-                />
-                {tok}
-              </button>
-            ))}
-          </div>
-        )}
-
         <div className="bg-gradient-to-br from-orange-500/10 to-blue-500/10 border border-orange-500/30 rounded-lg p-3 relative overflow-hidden">
           <div className="absolute top-0 right-0 px-2 py-0.5 bg-orange-500/20 text-orange-400 text-[8px] font-bold uppercase tracking-tighter rounded-bl-lg">
             {networkName}
@@ -259,20 +140,6 @@ export const WithdrawModal: React.FC<WithdrawModalProps> = ({
             Available to Withdraw
           </p>
           <p className="text-orange-400 text-xl font-bold font-mono flex items-center gap-2">
-            {network === 'SUI' && suiToken === 'USDC' && <img src="/logos/usdc-logo.png" alt="USDC" className="w-5 h-5" />}
-            {network === 'SUI' && suiToken === 'SUI' && <img src="/sui-logo.png" alt="SUI" className="w-5 h-5 rounded-full" />}
-            {network === 'XTZ' && <img src="/logos/tezos-xtz-logo.png" alt="XTZ" className="w-5 h-5" />}
-            {network === 'BNB' && <img src="/logos/bnb-bnb-logo.png" alt="BNB" className="w-5 h-5" />}
-            {network === 'SOMNIA' && <img src="/logos/somnia.jpg" alt="SOMNIA" className="w-5 h-5" />}
-            {network === 'ZG' && <img src="/logos/0g.png" alt="0G" className="w-5 h-5" onError={(e) => { (e.target as HTMLImageElement).src = '/logos/ethereum-eth-logo.png'; }} />}
-            {currencySymbol === 'BYNOMO' ? <img src="/overflowlogo.png" alt="CHARLI3" className="w-5 h-5" /> : (network === 'SOL' && <img src="/logos/solana-sol-logo.png" alt="SOL" className="w-5 h-5" />)}
-            {network === 'XLM' && <img src="/logos/stellar-xlm-logo.png" alt="XLM" className="w-5 h-5" />}
-            {network === 'NEAR' && <img src="/logos/near.png" alt="NEAR" className="w-5 h-5" />}
-            {network === 'STRK' && <img src="/logos/starknet-strk-logo.svg" alt="STRK" className="w-5 h-5" />}
-            {network === 'PUSH' && <img src="/logos/push-logo.png" alt="PC" className="w-5 h-5" />}
-            {network === 'OCT' && <img src="/logos/onechain.png" alt="OCT" className="w-5 h-5" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
-            {network === 'INIT' && <img src="/logos/initia.png" alt="INIT" className="w-5 h-5" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
-            {network === 'APT' && <img src="/logos/aptos-logo.png" alt="APT" className="w-5 h-5" onError={(e) => { (e.target as HTMLImageElement).src = 'https://cryptologos.cc/logos/aptos-apt-logo.png'; }} />}
             {houseBalance.toFixed(4)} {currencySymbol}
           </p>
         </div>

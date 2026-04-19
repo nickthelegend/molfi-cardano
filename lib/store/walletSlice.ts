@@ -3,7 +3,6 @@
  * Manages wallet connection status and address
  * 
  * Note: This slice is now primarily used for storing wallet state.
- * Actual wallet connection is handled by BNB Wallet integration in lib/bnb/wallet.ts
  */
 
 import { StateCreator } from "zustand";
@@ -14,8 +13,8 @@ export interface WalletState {
   walletBalance: number;
   isConnected: boolean;
   isConnecting: boolean;
-  network: 'BNB' | 'SOL' | 'SUI' | 'XLM' | 'XTZ' | 'NEAR' | 'STRK' | 'PUSH' | 'SOMNIA' | 'OCT' | 'ZG' | 'INIT' | 'APT' | null;
-  preferredNetwork: 'BNB' | 'SOL' | 'SUI' | 'XLM' | 'XTZ' | 'NEAR' | 'STRK' | 'PUSH' | 'SOMNIA' | 'OCT' | 'ZG' | 'INIT' | 'APT' | null;
+  network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null;
+  preferredNetwork: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null;
   selectedCurrency: string | null;
   error: string | null;
   isConnectModalOpen: boolean;
@@ -30,8 +29,8 @@ export interface WalletState {
   // Setters for wallet integration
   setAddress: (address: string | null) => void;
   setIsConnected: (connected: boolean) => void;
-  setNetwork: (network: 'BNB' | 'SOL' | 'SUI' | 'XLM' | 'XTZ' | 'NEAR' | 'STRK' | 'PUSH' | 'SOMNIA' | 'OCT' | 'ZG' | 'INIT' | 'APT' | null) => void;
-  setPreferredNetwork: (network: 'BNB' | 'SOL' | 'SUI' | 'XLM' | 'XTZ' | 'NEAR' | 'STRK' | 'PUSH' | 'SOMNIA' | 'OCT' | 'ZG' | 'INIT' | 'APT' | null) => void;
+  setNetwork: (network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null) => void;
+  setPreferredNetwork: (network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null) => void;
   setSelectedCurrency: (currency: string | null) => void;
 }
 
@@ -46,32 +45,19 @@ export const createWalletSlice: StateCreator<WalletState> = (set, get) => ({
   isConnected: false,
   isConnecting: false,
   network: null,
-  // Default preferred network for new sessions.
-  // Users can switch networks via the connect modal / UI.
   preferredNetwork: (typeof window !== 'undefined' &&
     (localStorage.getItem('solnomo_preferred_network') as WalletState['preferredNetwork'])) || 'SOMNIA',
   selectedCurrency: null,
   error: null,
   isConnectModalOpen: false,
 
-  /**
-   * Connect wallet
-   * Note: Actual connection is handled by Privy integration
-   */
   connect: async () => {
     set({ isConnectModalOpen: true });
   },
 
-  /**
-   * Disconnect wallet
-   * Note: Actual disconnection is handled by Privy integration
-   */
   disconnect: () => {
-    console.log('Disconnect called - handled by Privy');
     const state = get() as any;
-    const accountType = state.accountType;
-
-    // Reset state
+    
     set({
       address: null,
       walletBalance: 0,
@@ -82,23 +68,14 @@ export const createWalletSlice: StateCreator<WalletState> = (set, get) => ({
       error: null
     } as any);
 
-    // Only clear profile data if we are NOT in demo mode AND don't have an access code
-    // When exiting demo mode, we want to keep the accessCode to show the "Demo Mode" button
-    // Also if the user just refreshed, we want to keep the accessCode if it exists
-    const currentAccessCode = state.accessCode;
-    if (accountType !== 'demo' && !currentAccessCode) {
+    if (state.accountType !== 'demo' && !state.accessCode) {
       set({
-        // @ts-ignore - Profile slice fields
         username: null,
-        // @ts-ignore - Profile slice fields
         accessCode: null
       } as any);
     }
   },
 
-  /**
-   * Refresh token balance for connected wallet
-   */
   refreshWalletBalance: async () => {
     const { address, isConnected, network } = get();
 
@@ -111,45 +88,6 @@ export const createWalletSlice: StateCreator<WalletState> = (set, get) => ({
         const { getBNBBalance } = await import('@/lib/bnb/client');
         const bal = await getBNBBalance(address);
         set({ walletBalance: bal });
-      } else if (network === 'SOL') {
-        const { getSOLBalance, getTokenBalance } = await import('@/lib/solana/client');
-        const currency = get().selectedCurrency || 'SOL';
-        let bal = 0;
-        if (currency === 'SOL') {
-          bal = await getSOLBalance(address);
-        } else if (currency === 'BYNOMO') {
-          // BYNOMO Token on Solana
-          const BYNOMO_MINT = 'Faw8wwB6MnyAm9xG3qeXgN1isk9agXBoaRZX9Ma8BAGS';
-          bal = await getTokenBalance(address, BYNOMO_MINT);
-        }
-        set({ walletBalance: bal });
-      } else if (network === 'SUI') {
-        const suiCurrency = get().selectedCurrency || 'SUI';
-        if (suiCurrency === 'SUI') {
-          const { getSUIBalance } = await import('@/lib/sui/client');
-          const bal = await getSUIBalance(address);
-          set({ walletBalance: bal });
-        } else {
-          const { getUSDCBalance } = await import('@/lib/sui/client');
-          const bal = await getUSDCBalance(address);
-          set({ walletBalance: bal });
-        }
-      } else if (network === 'XLM') {
-        const { getXLMBalance } = await import('@/lib/stellar/client');
-        const bal = await getXLMBalance(address);
-        set({ walletBalance: bal });
-      } else if (network === 'XTZ') {
-        const { getXTZBalance } = await import('@/lib/tezos/client');
-        const bal = await getXTZBalance(address);
-        set({ walletBalance: bal });
-      } else if (network === 'NEAR') {
-        const { getNearBalance } = await import('@/lib/near/wallet');
-        const bal = await getNearBalance(address);
-        set({ walletBalance: bal });
-      } else if (network === 'STRK') {
-        const { getSTRKBalance } = await import('@/lib/starknet/client');
-        const bal = await getSTRKBalance(address);
-        set({ walletBalance: bal });
       } else if (network === 'PUSH') {
         const { getPUSHBalance } = await import('@/lib/push/client');
         const bal = await getPUSHBalance(address);
@@ -158,21 +96,9 @@ export const createWalletSlice: StateCreator<WalletState> = (set, get) => ({
         const { getSOMNIABalance } = await import('@/lib/somnia/client');
         const bal = await getSOMNIABalance(address);
         set({ walletBalance: bal });
-      } else if (network === 'OCT') {
-        const { getOCTBalance } = await import('@/lib/onechain/client');
-        const bal = await getOCTBalance(address);
-        set({ walletBalance: bal });
       } else if (network === 'ZG') {
         const { getZGBalance } = await import('@/lib/zg/client');
         const bal = await getZGBalance(address);
-        set({ walletBalance: bal });
-      } else if (network === 'INIT') {
-        const { getINITBalance } = await import('@/lib/initia/balance');
-        const bal = await getINITBalance(address);
-        set({ walletBalance: bal });
-      } else if (network === 'APT') {
-        const { getAPTBalance } = await import('@/lib/aptos/client');
-        const bal = await getAPTBalance(address);
         set({ walletBalance: bal });
       }
     } catch (error) {
@@ -180,59 +106,39 @@ export const createWalletSlice: StateCreator<WalletState> = (set, get) => ({
     }
   },
 
-  /**
-   * Clear error message
-   */
   clearError: () => {
     set({ error: null });
   },
 
-  /**
-   * Set connect modal visibility
-   */
   setConnectModalOpen: (open: boolean) => {
     set({ isConnectModalOpen: open });
   },
 
-  /**
-   * Set address (used by wallet integration)
-   */
   setAddress: (address: string | null) => {
     set({ address });
   },
 
-  /**
-   * Set connected status (used by wallet integration)
-   */
   setIsConnected: (connected: boolean) => {
     set({ isConnected: connected });
   },
 
-  /**
-   * Set active network (BNB, SOL, SUI, XLM, XTZ, NEAR, STRK, PUSH or APT)
-   */
-  setNetwork: (network: 'BNB' | 'SOL' | 'SUI' | 'XLM' | 'XTZ' | 'NEAR' | 'STRK' | 'PUSH' | 'SOMNIA' | 'OCT' | 'ZG' | 'INIT' | 'APT' | null) => {
+  setNetwork: (network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null) => {
     set({ network });
   },
 
-  setPreferredNetwork: (network: 'BNB' | 'SOL' | 'SUI' | 'XLM' | 'XTZ' | 'NEAR' | 'STRK' | 'PUSH' | 'SOMNIA' | 'OCT' | 'ZG' | 'INIT' | 'APT' | null) => {
-    const effective = network;
-    set({ preferredNetwork: effective });
+  setPreferredNetwork: (network: 'BNB' | 'PUSH' | 'SOMNIA' | 'ZG' | null) => {
+    set({ preferredNetwork: network });
     if (typeof window !== 'undefined') {
-      if (effective) {
-        localStorage.setItem('solnomo_preferred_network', effective);
+      if (network) {
+        localStorage.setItem('solnomo_preferred_network', network);
       } else {
         localStorage.removeItem('solnomo_preferred_network');
       }
     }
   },
 
-  /**
-   * Set selected currency for the current network
-   */
   setSelectedCurrency: (currency: string | null) => {
     set({ selectedCurrency: currency });
-    // Trigger balance refresh when currency changes
     const { isConnected, address } = get();
     if (isConnected && address) {
       get().refreshWalletBalance();

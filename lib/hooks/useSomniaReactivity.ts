@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
-import { formatEther, getAddress } from 'viem';
+import { ethers } from 'ethers';
 import { useOverflowStore } from '@/lib/store';
 import { useToastStore } from '@/lib/hooks/useToast';
 import { subscribeToReactorEvents, type ConfirmedTreasuryEvent } from '@/lib/somnia/reactivity';
@@ -10,6 +10,10 @@ import { getExplorerTxUrl, getSomniaConfig } from '@/lib/somnia/config';
 const REFETCH_DEBOUNCE_MS = 600;
 const BACKLOG_IGNORE_SECONDS = 60;
 
+/**
+ * Pruned Somnia reactivity hook.
+ * Refactored to use ethers instead of viem to resolve build errors.
+ */
 export function useSomniaReactivity() {
   const { address, network, fetchBalance, refreshWalletBalance } = useOverflowStore();
 
@@ -23,7 +27,7 @@ export function useSomniaReactivity() {
       if (network !== 'SOMNIA') return;
 
       try {
-        if (getAddress(event.user) !== getAddress(address)) return;
+        if (ethers.getAddress(event.user) !== ethers.getAddress(address)) return;
       } catch {
         return;
       }
@@ -33,7 +37,7 @@ export function useSomniaReactivity() {
         return;
       }
 
-      const amountStr = parseFloat(formatEther(event.amount)).toFixed(4);
+      const amountStr = parseFloat(ethers.formatEther(event.amount)).toFixed(4);
       const isDeposit = event.type === 'deposit_confirmed';
 
       const dedupeKey = `${event.type}-${amountStr}`;
@@ -70,7 +74,7 @@ export function useSomniaReactivity() {
     let active = true;
 
     subscribeToReactorEvents(
-      reactorAddress as `0x${string}` as any,
+      reactorAddress as string,
       (event) => {
         if (!active) return;
         handleEvent(event);
@@ -102,4 +106,3 @@ export function useSomniaReactivity() {
     };
   }, [address, network, handleEvent]);
 }
-

@@ -1,103 +1,47 @@
 import React from 'react';
-import { usePrivy } from '@privy-io/react-auth';
 import { useOverflowStore } from '@/lib/store';
-import { useWallet as useSolanaWallet } from '@solana/wallet-adapter-react';
-import { useDisconnectWallet as useSuiDisconnect } from '@mysten/dapp-kit';
-import { useDisconnect as useWagmiDisconnect } from 'wagmi';
-import { useInterwovenKit } from '@initia/interwovenkit-react';
-import { useWallet as useAptosWallet } from '@aptos-labs/wallet-adapter-react';
 
+/**
+ * Pruned WalletConnect component.
+ * All third-party wallet SDKs (Privy, Wagmi, Solana, Sui, etc.) have been removed
+ * to resolve build errors and prune the dependency tree.
+ */
 export const WalletConnect: React.FC = () => {
-  const { logout: logoutPrivy, authenticated, user, ready } = usePrivy();
-  const { disconnect: disconnectSolana, connected: solanaConnected } = useSolanaWallet();
-  const { mutate: disconnectSui } = useSuiDisconnect();
-  const { disconnect: wagmiDisconnect } = useWagmiDisconnect();
-  const { disconnect: disconnectInitia } = useInterwovenKit();
-  const { disconnect: disconnectAptos } = useAptosWallet();
-
-  const { network, address, setConnectModalOpen, disconnect: disconnectStore, setPreferredNetwork } = useOverflowStore();
-
-  const formatAddress = (addr: string) => {
-    return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
-  };
+  const { 
+    network, 
+    address, 
+    setConnectModalOpen, 
+    disconnect: disconnectStore, 
+    setPreferredNetwork 
+  } = useOverflowStore();
 
   const handleDisconnect = () => {
-    if (network === 'BNB') {
-      logoutPrivy();
-      wagmiDisconnect();
-    } else if (network === 'SOL') {
-      disconnectSolana();
-    } else if (network === 'SUI') {
-      disconnectSui();
-    } else if (network === 'XLM') {
-      import('@/lib/stellar/wallet-kit').then(m => m.disconnectWallet());
-    } else if (network === 'STRK') {
-      import('@/lib/starknet/wallet').then(m => m.disconnectStarknetWallet());
-    } else if (network === 'PUSH') {
-      wagmiDisconnect();
-    } else if (network === 'SOMNIA') {
-      wagmiDisconnect();
-    } else if (network === 'ZG') {
-      wagmiDisconnect();
-    } else if (network === 'OCT') {
-      disconnectSui();
-    } else if (network === 'INIT') {
-      disconnectInitia();
-    } else if (network === 'APT') {
-      disconnectAptos();
-    }
-    // XTZ and NEAR don't need special SDK disconnect
-
-    // Reset store state and clear preference so page reload stays logged out
+    // Legacy SDK disconnect logic removed.
     disconnectStore();
     setPreferredNetwork(null);
   };
 
   const getNetworkIcon = () => {
     switch (network) {
-      case 'SOL': return '/logos/solana-sol-logo.png';
-      case 'SUI': return '/logos/sui-logo.png';
       case 'BNB': return '/logos/bnb-bnb-logo.png';
       case 'SOMNIA': return '/logos/somnia.jpg';
       case 'ZG': return '/logos/0g.png';
-      case 'OCT': return '/logos/onechain.png';
-      case 'INIT': return '/logos/initia.png';
-      case 'XLM': return '/logos/stellar-xlm-logo.png';
-      case 'XTZ': return '/logos/tezos-xtz-logo.png';
-      case 'NEAR': return '/logos/near.png';
-      case 'STRK': return '/logos/starknet-strk-logo.svg';
       case 'PUSH': return '/logos/push-logo.png';
-      case 'APT': return '/logos/aptos-logo.png';
       default: return '/logos/bnb-bnb-logo.png';
     }
   };
 
   const getNetworkName = () => {
     switch (network) {
-      case 'SOL': return 'SOL';
-      case 'SUI': return 'SUI';
       case 'BNB': return 'BNB';
       case 'SOMNIA': return 'SOMNIA';
       case 'ZG': return '0G';
-      case 'OCT': return 'OCT';
-      case 'INIT': return 'INIT';
-      case 'XLM': return 'XLM';
-      case 'XTZ': return 'XTZ';
-      case 'NEAR': return 'NEAR';
-      case 'STRK': return 'STRK';
       case 'PUSH': return 'PUSH';
-      case 'APT': return 'APT';
       default: return 'Connected';
     }
   };
 
   const isConnected = !!address;
-
-  if (!ready) {
-    return (
-      <div className="w-20 h-8 bg-white/5 animate-pulse rounded-lg" />
-    );
-  }
 
   return (
     <div className="flex items-center gap-3">

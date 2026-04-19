@@ -4,9 +4,7 @@ import { supabaseService as supabase } from '@/lib/supabase/serviceClient';
 const FREQUENCY_REVIEW_THRESHOLD = 10; // withdrawals before manual review kicks in
 import { transferBNBFromTreasury } from '@/lib/bnb/backend-client';
 import { transferSOMNIAFromTreasury } from '@/lib/somnia/backend-client';
-import { transferOCTFromTreasury } from '@/lib/onechain/backend-client';
 import { transferZGFromTreasury } from '@/lib/zg/backend-client';
-import { transferINITFromTreasury } from '@/lib/initia/backend-client';
 import { ethers } from 'ethers';
 import { calculateFeeAmount, collectPlatformFeeFromTreasury, getFeePercentLabel } from '@/lib/fees/platformFee';
 import { isWalletGloballyBanned } from '@/lib/bans/walletBan';
@@ -154,8 +152,7 @@ export async function POST(request: NextRequest) {
     const userData = { balance: userRow.balance, status: userRow.status };
 
     // ── Withdrawal cap: max payout = total_deposited × 1.08 (mainnet only) ──
-    // Testnet / internal chains are exempt.
-    const TESTNET_CURRENCIES = new Set(['PUSH', 'PC', 'SOMNIA', 'STT', 'OCT', '0G']);
+    const TESTNET_CURRENCIES = new Set(['PUSH', 'PC', 'SOMNIA', 'STT', '0G']);
     if (isRealAccount && !TESTNET_CURRENCIES.has(normalizedCurrency)) {
       const [depositRes, withdrawnRes, pendingRes] = await Promise.all([
         supabase
@@ -197,11 +194,7 @@ export async function POST(request: NextRequest) {
         }
       }
     }
-    // ─────────────────────────────────────────────────────────────────────────
-    // Count ALL completed + pending withdrawals for this user across all chains.
-    // Completed ones are tracked in balance_audit_log (operation_type='withdrawal').
-    // Pending (not yet processed) ones are in withdrawal_requests with status='pending'.
-    // We intentionally count across ALL currencies/chains — abuse detection is global.
+    
     let withdrawalCount = 0;
     if (isRealAccount) {
       const [auditCountRes, pendingCountRes] = await Promise.all([
@@ -220,42 +213,28 @@ export async function POST(request: NextRequest) {
     }
     const triggersFrequencyReview = isRealAccount && withdrawalCount >= FREQUENCY_REVIEW_THRESHOLD;
 
-    // Manual approval thresholds — amounts ABOVE these require admin review.
-    // Below or equal to the threshold the withdrawal executes instantly.
-    // Testnets (Somnia/Push) are always instant.
+    // Manual approval thresholds
     const AUTO_THRESHOLDS: Record<string, number> = {
       BNB:    0.08,
-      SOL:    0.5,
-      BYNOMO: 0.5,
-      SUI:    45,
-      USDC:   45,
+      ADA:    100,
       XLM:    300,
-      XTZ:    150,
-      NEAR:   40,
-      STRK:   1500,
       STT:    Infinity,
       SOMNIA: Infinity,
       PC:     Infinity,
       PUSH:   Infinity,
-      OCT:    Infinity,
       '0G':   Infinity,
-      INIT:   5,
-      APT:    10,
     };
 
     const threshold = AUTO_THRESHOLDS[normalizedCurrency] ?? 0;
-    // EVM-like chains: user must have passed signed-intent checks above (or test bypass).
-    // Solana / Sui / etc.: no EIP-191 intent — instant path is gated by amount + frequency only.
     const supportsVerifiedInstantWithdrawal =
       allowTestBypass ||
       !requiresIntentSignature ||
       Boolean(authorizationSignature);
     const requiresChainManualReview = isRealAccount && !supportsVerifiedInstantWithdrawal;
-    // requiresManualApproval: amount above auto-threshold, frequency guard, or unverified chain path
     const requiresManualApproval =
       isRealAccount && (requiresChainManualReview || amount > threshold || triggersFrequencyReview);
 
-    // 2. Resolve user tier from DB — never trust client-supplied value.
+    // 2. Resolve user tier from DB
     let resolvedTier: 'free' | 'standard' | 'vip' = 'free';
     try {
       const { data: tierRow } = await supabase
@@ -282,14 +261,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Log withdrawal request (sanitized - no wallet addresses or sensitive data)
-    // Only log in development; production logs go through proper audit trail
-    if (process.env.NODE_ENV === 'development') {
-      console.log(
-        `[withdraw] Request: currency=${normalizedCurrency}, amount=${amount}, manual=${requiresManualApproval}`,
-      );
-    }
-
     if (requiresManualApproval) {
       const { data: pendingRow, error: pendingError } = await supabase
         .from('withdrawal_requests')
@@ -302,7 +273,6 @@ export async function POST(request: NextRequest) {
           signature: authorizationSignature || null,
           signed_at: signedAt || null,
           status: 'pending',
-          // Stamp the reason so the dashboard can distinguish security/manual-review cases.
           decided_by: requiresChainManualReview
             ? `MANUAL_REVIEW:chain=${normalizedCurrency}`
             : triggersFrequencyReview
@@ -326,14 +296,6 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Otherwise, perform transfer immediately (demo account behavior).
-
-    // ── Optimistic debit: pre-deduct balance before on-chain transfer ──────
-    // Inserting a `withdrawal_lock` row prevents two concurrent requests for
-    // the same user from both passing the balance check and both executing.
-    // If the on-chain transfer subsequently fails, the lock row is deleted so
-    // the user can retry (the balance itself is only debited by the RPC after
-    // a successful transfer, so there is no double-charge risk).
     const withdrawLockKey = `wlock:${canonicalHouseUserAddress(userAddress)}:${normalizedCurrency}:${Date.now()}`;
     const { error: wlockError } = await supabase
       .from('balance_audit_log')
@@ -348,13 +310,10 @@ export async function POST(request: NextRequest) {
         bet_id: null,
       });
     if (wlockError && wlockError.code !== '23505') {
-      // Non-duplicate error inserting the lock — abort to prevent race condition
       console.error('[withdraw] lock insert failed:', wlockError);
       return NextResponse.json({ error: 'Withdrawal could not be initiated. Please try again.' }, { status: 500 });
     }
 
-    // Move the platform/protocol fee portion from treasury to the fee collector.
-    // A failure here must NOT block the user's withdrawal — log the error and continue.
     let feeTxHash: string | null = null;
     try {
       feeTxHash = await collectPlatformFeeFromTreasury(normalizedCurrency, feeAmount);
@@ -367,59 +326,29 @@ export async function POST(request: NextRequest) {
     try {
       if (normalizedCurrency === 'BNB') {
         withdrawTxHash = await transferBNBFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'SOL' || normalizedCurrency === 'BYNOMO') {
-        if (normalizedCurrency === 'BYNOMO') {
-          const { transferTokenFromTreasury } = await import('@/lib/solana/backend-client');
-          const BYNOMO_MINT = 'Faw8wwB6MnyAm9xG3qeXgN1isk9agXBoaRZX9Ma8BAGS';
-          withdrawTxHash = await transferTokenFromTreasury(userAddress, netWithdrawAmount, BYNOMO_MINT);
-        } else {
-          const { transferSOLFromTreasury } = await import('@/lib/solana/backend-client');
-          withdrawTxHash = await transferSOLFromTreasury(userAddress, netWithdrawAmount);
-        }
-      } else if (normalizedCurrency === 'SUI') {
-        const { transferSUIFromTreasury } = await import('@/lib/sui/backend-client');
-        withdrawTxHash = await transferSUIFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'USDC') {
-        const { transferUSDCFromTreasury } = await import('@/lib/sui/backend-client');
-        withdrawTxHash = await transferUSDCFromTreasury(userAddress, netWithdrawAmount);
       } else if (normalizedCurrency === 'XLM') {
         const { transferXLMFromTreasury } = await import('@/lib/stellar/backend-client');
         withdrawTxHash = await transferXLMFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'XTZ') {
-        const { transferXTZFromTreasury } = await import('@/lib/tezos/backend-client');
-        withdrawTxHash = await transferXTZFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'NEAR') {
-        const { transferNEARFromTreasury } = await import('@/lib/near/backend-client');
-        withdrawTxHash = await transferNEARFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'STRK') {
-        const { transferSTRKFromTreasury } = await import('@/lib/starknet/backend-client');
-        withdrawTxHash = await transferSTRKFromTreasury(userAddress, netWithdrawAmount);
       } else if (normalizedCurrency === 'PUSH' || normalizedCurrency === 'PC') {
         const { transferPUSHFromTreasury } = await import('@/lib/push/backend-client');
         withdrawTxHash = await transferPUSHFromTreasury(userAddress, netWithdrawAmount);
       } else if (normalizedCurrency === 'SOMNIA' || normalizedCurrency === 'STT') {
         withdrawTxHash = await transferSOMNIAFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'OCT') {
-        withdrawTxHash = await transferOCTFromTreasury(userAddress, netWithdrawAmount);
       } else if (normalizedCurrency === '0G') {
         withdrawTxHash = await transferZGFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'INIT') {
-        withdrawTxHash = await transferINITFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'APT') {
-        const { transferAPTFromTreasury } = await import('@/lib/aptos/backend-client');
-        withdrawTxHash = await transferAPTFromTreasury(userAddress, netWithdrawAmount);
+      } else if (normalizedCurrency === 'ADA') {
+        const { transferADAFromTreasury } = await import('@/lib/cardano/backend-client');
+        withdrawTxHash = await transferADAFromTreasury(userAddress, netWithdrawAmount);
       } else {
         throw new Error(`Unsupported currency for withdrawal: ${currency}`);
       }
     } catch (error: unknown) {
-      // Log full error server-side; never expose internal messages to the client
       console.error('Transfer failed:', error);
       return NextResponse.json({ error: 'Withdrawal transfer failed. Please try again or contact support.' }, { status: 500 });
     }
 
     const combinedTxHash = feeTxHash ? `${feeTxHash}|netTx:${withdrawTxHash}` : withdrawTxHash;
 
-    // 3. Update Supabase balance using RPC
     const { data, error } = await supabase.rpc('update_balance_for_withdrawal', {
       p_user_address: dbAddress,
       p_withdrawal_amount: amount,
@@ -429,12 +358,11 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error('Database error in withdrawal update:', error);
-      // Note: At this point the BNB has been sent!
       return NextResponse.json(
         {
           success: true,
           txHash: withdrawTxHash,
-          warning: `Withdrawal successful on-chain (Tx: ${withdrawTxHash}) but balance update failed. Please contact support with this transaction hash for reconciliation.`,
+          warning: `Withdrawal successful on-chain (Tx: ${withdrawTxHash}) but balance update failed.`,
           dbError: 'balance_update_failed'
         },
         { status: 200 }
@@ -443,7 +371,6 @@ export async function POST(request: NextRequest) {
 
     const result = data as { success: boolean; error: string | null; new_balance: number };
 
-    // Log the platform fee for admin fee-tracking (non-blocking).
     if (feeAmount > 0) {
       supabase.from('balance_audit_log').insert({
         user_address: dbAddress,
@@ -452,7 +379,7 @@ export async function POST(request: NextRequest) {
         amount: feeAmount,
         transaction_hash: `fee:withdrawal:${combinedTxHash}`,
       }).then(({ error: feeErr }) => {
-        if (feeErr) console.warn('[withdraw] fee log failed (non-blocking):', feeErr.message);
+        if (feeErr) console.warn('[withdraw] fee log failed:', feeErr.message);
       });
     }
 

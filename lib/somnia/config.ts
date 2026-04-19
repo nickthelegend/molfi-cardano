@@ -1,5 +1,3 @@
-import type { Address } from 'viem';
-
 export interface SomniaConfig {
   chainId: number;
   chainName: string;
@@ -10,9 +8,9 @@ export interface SomniaConfig {
   };
   rpcUrls: string[];
   blockExplorerUrls: string[];
-  treasuryAddress: Address | `0x${string}` | string;
-  reactorAddress: Address | `0x${string}` | string;
-  reactivityPrecompile: Address | `0x${string}` | string;
+  treasuryAddress: string;
+  reactorAddress: string;
+  reactivityPrecompile: string;
 }
 
 export const somniaTestnet: SomniaConfig = {
@@ -52,4 +50,3 @@ export function getExplorerTxUrl(txHash: string): string {
 export function getExplorerAddressUrl(address: string): string {
   return `${somniaTestnet.blockExplorerUrls[0]}/address/${address}`;
 }
-
