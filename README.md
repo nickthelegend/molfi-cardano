@@ -1,26 +1,26 @@
-# Charli3Option
+# Molfi.fun
 
-> **The First Charli3-Powered Prediction Market on Cardano.**  
-> Fast binary rounds · Charli3 Oracle pricing · Cardano Native · Transparent settlement
+> **The First Molfi-Powered Prediction Market on Cardano.**  
+> Fast binary rounds · Molfi Oracle pricing · Cardano Native · Transparent settlement
 
 ---
 
 ## Overview
 
-**Charli3Option** is a high-speed binary options platform built natively for the Cardano ecosystem. By leveraging the **Charli3 Oracle network**, we provide millisecond-resolution price feeds for secure, transparent, and decentralized prediction markets.
+**Molfi.fun** is a high-speed binary options platform built natively for the Cardano ecosystem. By leveraging the **Molfi Oracle network**, we provide millisecond-resolution price feeds for secure, transparent, and decentralized prediction markets.
 
 ### Key Features
 
-- **Charli3 Powered**: Sub-second price feeds from the leading Cardano-native oracle.
+- **Molfi Powered**: Sub-second price feeds from the leading Cardano-native oracle.
 - **Cardano Wallet Integration**: Seamless connectivity with **Lace**, **Eternl**, and other CIP-30 wallets.
 - **Fast Settlements**: 5s / 10s / 30s prediction rounds with instant results.
 - **Transparent & Verifiable**: Every target, price tick, and payout is verifiable against on-chain oracle data.
 
 ---
 
-## Why Charli3?
+## Why Molfi?
 
-In the world of fast-paced prediction markets, latency is the enemy of fairness. Traditional oracles are too slow for sub-60-second binary options. **Charli3** solves this for Cardano by delivering the high-frequency data required for professional-grade trading products.
+In the world of fast-paced prediction markets, latency is the enemy of fairness. Traditional oracles are too slow for sub-60-second binary options. **Molfi** solves this for Cardano by delivering the high-frequency data required for professional-grade trading products.
 
 ---
 
@@ -43,7 +43,7 @@ Predict whether the price will be higher or lower than the entry point after a s
 |-----------|------------|
 | **Frontend** | Next.js 16 + React 19 + Tailwind v4 |
 | **State** | Zustand 5 |
-| **Oracle** | Charli3 (Cardano Native) |
+| **Oracle** | Molfi (Cardano Native) |
 | **Wallets** | Mesh SDK (Lace, Eternl, Vespr) |
 | **Persistence** | Supabase (Audit Logs & Sessions) |
 
@@ -71,7 +71,7 @@ yarn dev
 
 ## Hackathon Submission
 
-This project was developed for the **Cardano Charli3 Oracle Hackathon**. It demonstrates the power of high-frequency oracle data in creating new classes of DeFi products on Cardano.
+This project was developed for the **Cardano Molfi Oracle Hackathon**. It demonstrates the power of high-frequency oracle data in creating new classes of DeFi products on Cardano.
 
 ---
 

@@ -315,7 +315,7 @@ export default function LiveStatsSection() {
             </span>
           </h2>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/45">
-            Real-time metrics sourced directly from the CHARLI3OPTION protocol. Every number is backed by on-chain data.
+            Real-time metrics sourced directly from the MOLFI.FUN protocol. Every number is backed by on-chain data.
           </p>
         </motion.div>
 

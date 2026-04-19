@@ -25,17 +25,17 @@ const STEPS: {
         phase: 'LIQUIDITY INJECTION',
         title: 'Neural Link & Deposit',
         description:
-            'Connect your Cardano wallet and deposit to the Charli3Option treasury. Once recorded, your balance updates in the house balance (Supabase) so you can bet instantly without signing every round.',
+            'Connect your Cardano wallet and deposit to the Molfi.fun treasury. Once recorded, your balance updates in the house balance (Supabase) so you can bet instantly without signing every round.',
         accent: '#2563eb',
         accentSoft: 'rgba(37, 99, 235, 0.14)',
         icon: Wallet,
     },
     {
         id: '02',
-        phase: 'CHARLI3 ORACLE FEED',
+        phase: 'MOLFI ORACLE FEED',
         title: 'Choose Asset & Mode',
         description:
-            'Pick from Classic, Box, or Draw. Classic is up/down; Box targets price bands; Draw uses your custom regions. All markets are fed by high-resolution Charli3 Oracle data.',
+            'Pick from Classic, Box, or Draw. Classic is up/down; Box targets price bands; Draw uses your custom regions. All markets are fed by high-resolution Molfi Oracle data.',
         accent: '#f97316',
         accentSoft: 'rgba(249, 115, 22, 0.14)',
         icon: LayoutGrid,
@@ -45,7 +45,7 @@ const STEPS: {
         phase: 'REAL-TIME RESOLUTION',
         title: 'Oracle-Backed Settlement',
         description:
-            'At expiry, the system fetches Charli3 price feeds to resolve the outcome. Settlement is deterministic and verifiable, ensuring fair play and transparency for every trader.',
+            'At expiry, the system fetches Molfi price feeds to resolve the outcome. Settlement is deterministic and verifiable, ensuring fair play and transparency for every trader.',
         accent: '#06b6d4',
         accentSoft: 'rgba(6, 182, 212, 0.14)',
         icon: Scale,

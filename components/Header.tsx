@@ -40,8 +40,9 @@ export function Header() {
 
 
     return (
-        <header className="z-[100] px-4 sm:px-8 py-3 flex justify-between items-center bg-black/40 backdrop-blur-3xl border-b border-white/5">
-            <div className="flex items-center gap-4">
+        <header className="z-[100] px-4 sm:px-8 py-3 flex items-center bg-black/40 backdrop-blur-3xl border-b border-white/5">
+            {/* Left Section: Logo & Demo Mode */}
+            <div className="flex-1 flex items-center gap-4">
                 <Link href="/" className="group flex items-center gap-2">
                     <motion.span
                         whileHover={{ scale: 1.02 }}
@@ -49,7 +50,7 @@ export function Header() {
                         className="text-xl sm:text-2xl font-black tracking-tighter sm:tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-400 to-white cursor-pointer select-none"
                         style={{ fontFamily: 'var(--font-orbitron)' }}
                     >
-                        CHARLI3
+                        MOLFI.FUN
                     </motion.span>
                 </Link>
                 {demoActivated && (
@@ -59,27 +60,17 @@ export function Header() {
                 )}
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-4">
+            {/* Center Section: Navigation Links */}
+            <div className="flex-1 hidden xl:flex justify-center items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-white/55">
                 {pathname === '/' && (
-                    <div className="hidden xl:flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-white/55">
+                    <>
                         <Link href="/litepaper" className="hover:text-white transition-colors">Litepaper</Link>
-                        <a
-                            href="https://www.futard.io/launch/2aJ7mzSagAVYr1hYFgJAYHCoDLbvkjTtRRe44knWidRc"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-blue-400/80 hover:text-blue-300 transition-colors"
-                        >
-                            <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-                            Fundraise
-                        </a>
-                        <a href="https://bags.fm/apps/charli3-option" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Bags</a>
-                        <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Linktree</a>
-                        <a href="https://x.com/charli3option" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">X</a>
-                        <a href="https://t.me/charli3option" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Telegram</a>
-                        <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Discord</a>
-                    </div>
+                    </>
                 )}
+            </div>
 
+            {/* Right Section: Launch DApp / Demo Mode Toggle / Wallet */}
+            <div className="flex-1 flex justify-end items-center gap-2 sm:gap-4">
                 {pathname !== '/' && accessCode !== null && (
                     <button
                         onClick={activateDemoMode}
@@ -95,7 +86,7 @@ export function Header() {
                 {pathname === '/' ? (
                     <Link
                         href="/trade"
-                        className="px-6 py-2.5 bg-white text-black font-black uppercase tracking-widest text-[10px] rounded-full hover:bg-gray-200 transition-all active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                        className="px-6 py-2.5 bg-white text-black font-black uppercase tracking-widest text-[10px] rounded-full hover:bg-gray-200 transition-all active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.25)]"
                     >
                         Launch DApp
                     </Link>

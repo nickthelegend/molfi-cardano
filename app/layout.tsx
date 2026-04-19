@@ -21,14 +21,15 @@ const orbitron = Orbitron({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://charli3option.fun'),
-  title: "Charli3Option - Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
+  metadataBase: new URL('https://molfi.fun'),
+  title: "Molfi.fun - Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
   description:
-    "The first Cardano-native binary options trading dapp. Powered by Charli3 oracle-backed price attestations and secure on-chain settlement.",
+    "The first Cardano-native binary options trading dapp. Powered by Molfi oracle-backed price attestations and secure on-chain settlement.",
   keywords: [
     "binary options",
     "crypto trading",
-    "Charli3 oracle",
+    "Molfi",
+    "Molfi.fun",
     "Cardano",
     "ADA",
     "Web3",
@@ -40,15 +41,15 @@ export const metadata: Metadata = {
     apple: "/overflowlogo.ico",
   },
   openGraph: {
-    title: "Charli3Option — Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
+    title: "Molfi.fun — Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
     description:
-      "The first Cardano-native binary options trading dapp with Charli3 oracle-backed price attestations.",
-    images: [{ url: '/overflowlogo.png', width: 512, height: 512, alt: 'Charli3Option' }],
+      "The first Cardano-native binary options trading dapp with oracle-backed price attestations.",
+    images: [{ url: '/overflowlogo.png', width: 512, height: 512, alt: 'Molfi.fun' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Charli3Option — Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
-    description: "Trade binary options with Charli3 oracle-bound resolution on Cardano.",
+    title: "Molfi.fun — Trade over 300+ Crypto, Stocks, Metals and Forex with 5s-1m time-charts",
+    description: "Trade binary options with decentralized oracle-bound resolution on Cardano.",
     images: ['/overflowlogo.png'],
   },
 };

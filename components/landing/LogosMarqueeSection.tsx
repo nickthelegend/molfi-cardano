@@ -85,7 +85,7 @@ export default function LogosMarqueeSection() {
           </div>
           <h2 className="logos-marquee-title">Cardano + Ecosystem</h2>
           <p className="logos-marquee-subtitle">
-            CHARLI3OPTION is built to leverage the Charli3 Oracle on Cardano while maintaining cross-chain visibility.
+            MOLFI.FUN is built to leverage the Molfi Oracle on Cardano while maintaining cross-chain visibility.
           </p>
         </div>
 

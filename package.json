@@ -1,6 +1,7 @@
 {
-  "name": "charli3option",
+  "name": "molfi-fun",
   "version": "0.1.0",
+  "description": "Molfi.fun - Binary Selection Application",
   "private": true,
   "_resolutions_note": "Resolutions ensure consistent cryptographic primitives - pinned for stability and security.",
   "resolutions": {
