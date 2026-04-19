@@ -35,41 +35,19 @@ export const BetControls: React.FC<BetControlsProps> = ({
 
   const currencySymbol = useMemo(() => {
     switch (network) {
-      case 'XTZ': return 'XTZ';
-      case 'NEAR': return 'NEAR';
-      case 'STRK': return 'STRK';
-      case 'SUI': return selectedCurrency === 'USDC' ? 'USDC' : 'SUI';
       case 'PUSH': return 'PC';
       case 'SOMNIA': return 'STT';
-      case 'OCT': return 'OCT';
       case 'ZG': return '0G';
-      case 'INIT': return 'INIT';
-      case 'XLM': return 'XLM';
-      case 'APT': return 'APT';
-      case 'SOL': return selectedCurrency || 'SOL';
       default: return 'BNB';
     }
   }, [network, selectedCurrency]);
 
   const currencyLogo = useMemo(() => {
-    if (network === 'SOL' && currencySymbol === 'BYNOMO') {
-      return '/overflowlogo.png';
-    }
     switch (network) {
-      case 'SUI': return '/logos/usdc.png';
-      case 'SOL': return '/logos/solana-sol-logo.png';
       case 'BNB': return '/logos/bnb-bnb-logo.png';
-      case 'NEAR': return '/logos/near.png';
-      case 'STRK': return '/logos/starknet-strk-logo.svg';
-      case 'XTZ': return '/logos/tezos-xtz-logo.png';
-      case 'XLM': return '/logos/stellar-xlm-logo.png';
       case 'PUSH': return '/logos/push-logo.png';
       case 'SOMNIA': return '/logos/somnia.jpg';
-      case 'OCT': return '/logos/onechain.png';
-      case 'ZG': return '/logos/0g.png';
-      case 'INIT': return '/logos/initia.png';
-      case 'XLM': return '/logos/stellar-xlm-logo.png';
-      case 'APT': return '/logos/aptos-logo.png';
+      case 'ZG': return '/logos/zg-logo.png';
       default: return '/logos/bnb-bnb-logo.png';
     }
   }, [network, currencySymbol]);

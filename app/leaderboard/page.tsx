@@ -60,28 +60,20 @@ export default function LeaderboardPage() {
 
     const getNetworkIcon = (network: string) => {
         switch (network) {
-            case 'SOL': return '/logos/solana-sol-logo.png';
-            case 'SUI': return '/logos/sui-logo.png';
             case 'BNB': return '/logos/bnb-bnb-logo.png';
-            case 'XLM': return '/logos/stellar-xlm-logo.png';
-            case 'XTZ': return '/logos/tezos-xtz-logo.png';
-            case 'NEAR': return '/logos/near.png';
-            case 'STRK': return '/logos/starknet-strk-logo.svg';
-            case 'APT': return '/logos/aptos-logo.png';
+            case 'PUSH': return '/logos/push-logo.png';
+            case 'SOMNIA': return '/logos/somnia-logo.png';
+            case 'ZG': return '/logos/zg-logo.png';
             default: return '/logos/bnb-bnb-logo.png';
         }
     };
 
     const getCurrencySymbol = (network: string) => {
         switch (network) {
-            case 'SOL': return 'SOL';
-            case 'SUI': return 'SUI';
             case 'BNB': return 'BNB';
-            case 'XLM': return 'XLM';
-            case 'XTZ': return 'XTZ';
-            case 'NEAR': return 'NEAR';
-            case 'STRK': return 'STRK';
-            case 'APT': return 'APT';
+            case 'PUSH': return 'PC';
+            case 'SOMNIA': return 'STT';
+            case 'ZG': return '0G';
             default: return 'BNB';
         }
     };
@@ -157,7 +149,7 @@ export default function LeaderboardPage() {
 
                 {/* Leaderboard Table */}
                 <div className="flex flex-wrap gap-2 mb-5">
-                    {['ALL', 'BNB', 'SOL', 'SUI', 'APT', 'XLM', 'XTZ', 'NEAR', 'STRK', 'PUSH', 'SOMNIA'].map((n) => (
+                    {['ALL', 'BNB', 'PUSH', 'SOMNIA', 'ZG'].map((n) => (
                         <button key={n} onClick={() => setNetworkFilter(n)} className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase ${networkFilter === n ? 'bg-white/15 text-white' : 'bg-white/5 text-white/40'}`}>{n}</button>
                     ))}
                     {['ALL', 'BTC', 'ETH', 'SOL', 'BNB', 'GOLD', 'NVDA', 'TSLA'].map((a) => (

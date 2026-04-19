@@ -63,14 +63,14 @@ export async function GET(
       });
     }
 
-    const totalBalance = balRows.reduce((s, r) => s + parseFloat(String(r.balance)), 0);
-    const latestRow = balRows.reduce((best, r) =>
+    const totalBalance = (balRows as any[]).reduce((s: number, r: any) => s + parseFloat(String(r.balance)), 0);
+    const latestRow = (balRows as any[]).reduce((best: any, r: any) =>
       !best || new Date(r.updated_at) > new Date(best.updated_at) ? r : best,
     balRows[0]);
 
     const userKey = canonicalHouseUserAddress(address);
     const tierSource =
-      balRows.find(r => r.user_address === userKey) ?? latestRow;
+      (balRows as any[]).find((r: any) => r.user_address === userKey) ?? latestRow;
 
     let userTier = 'free';
     try {

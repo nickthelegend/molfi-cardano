@@ -216,8 +216,6 @@ export async function POST(request: NextRequest) {
     // Manual approval thresholds
     const AUTO_THRESHOLDS: Record<string, number> = {
       BNB:    0.08,
-      ADA:    100,
-      XLM:    300,
       STT:    Infinity,
       SOMNIA: Infinity,
       PC:     Infinity,
@@ -326,9 +324,6 @@ export async function POST(request: NextRequest) {
     try {
       if (normalizedCurrency === 'BNB') {
         withdrawTxHash = await transferBNBFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'XLM') {
-        const { transferXLMFromTreasury } = await import('@/lib/stellar/backend-client');
-        withdrawTxHash = await transferXLMFromTreasury(userAddress, netWithdrawAmount);
       } else if (normalizedCurrency === 'PUSH' || normalizedCurrency === 'PC') {
         const { transferPUSHFromTreasury } = await import('@/lib/push/backend-client');
         withdrawTxHash = await transferPUSHFromTreasury(userAddress, netWithdrawAmount);
@@ -336,9 +331,6 @@ export async function POST(request: NextRequest) {
         withdrawTxHash = await transferSOMNIAFromTreasury(userAddress, netWithdrawAmount);
       } else if (normalizedCurrency === '0G') {
         withdrawTxHash = await transferZGFromTreasury(userAddress, netWithdrawAmount);
-      } else if (normalizedCurrency === 'ADA') {
-        const { transferADAFromTreasury } = await import('@/lib/cardano/backend-client');
-        withdrawTxHash = await transferADAFromTreasury(userAddress, netWithdrawAmount);
       } else {
         throw new Error(`Unsupported currency for withdrawal: ${currency}`);
       }
@@ -378,7 +370,7 @@ export async function POST(request: NextRequest) {
         operation_type: 'platform_fee',
         amount: feeAmount,
         transaction_hash: `fee:withdrawal:${combinedTxHash}`,
-      }).then(({ error: feeErr }) => {
+      }).then(({ error: feeErr }: any) => {
         if (feeErr) console.warn('[withdraw] fee log failed:', feeErr.message);
       });
     }

@@ -38,8 +38,6 @@ const config: HardhatUserConfig = {
   },
   networks: {
     somnia: {
-      type: "http",
-      chainType: "l1",
       url: SOMNIA_RPC,
       accounts: process.env.SOMNIA_TREASURY_SECRET_KEY
         ? [

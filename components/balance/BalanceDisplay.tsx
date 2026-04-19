@@ -156,18 +156,9 @@ export const BalanceDisplay: React.FC = () => {
   const suiLedgerSymbol = selectedCurrency === 'USDC' ? 'USDC' : 'SUI';
 
   // Current symbol for display (Sui: native SUI vs USDC ledger row)
-  const currentSymbol = network === 'SUI' ? suiLedgerSymbol
-    : network === 'SOL' ? (selectedCurrency || 'SOL')
-    : network === 'XLM' ? 'XLM'
-    : network === 'XTZ' ? 'XTZ'
-    : network === 'NEAR' ? 'NEAR'
-    : network === 'STRK' ? 'STRK'
-    : network === 'PUSH' ? 'PC'
+  const currentSymbol = network === 'PUSH' ? 'PC'
     : network === 'SOMNIA' ? 'STT'
-    : network === 'OCT' ? 'OCT'
     : network === 'ZG' ? '0G'
-    : network === 'INIT' ? 'INIT'
-    : network === 'APT' ? 'APT'
     : 'BNB';
 
   return (
@@ -197,64 +188,6 @@ export const BalanceDisplay: React.FC = () => {
             </h3>
 
             <div className="flex items-center gap-2">
-              {/* Solana Currency Toggle */}
-              {network === 'SOL' && accountType === 'real' && (
-                <div className="flex bg-white/5 rounded-lg p-0.5 border border-white/10">
-                  <button
-                    onClick={() => {
-                      setSelectedCurrency('SOL');
-                      setTimeout(() => fetchBalance(address!), 100);
-                    }}
-                    className={`px-2 py-0.5 rounded text-[8px] font-black uppercase transition-all ${(!selectedCurrency || selectedCurrency === 'SOL')
-                      ? 'bg-blue-500 text-white shadow-lg'
-                      : 'text-white/40 hover:text-white/60'
-                      }`}
-                  >
-                    SOL
-                  </button>
-                  <button
-                    onClick={() => {
-                      setSelectedCurrency('BYNOMO');
-                      setTimeout(() => fetchBalance(address!), 100);
-                    }}
-                    className={`px-2 py-0.5 rounded text-[8px] font-black uppercase transition-all ${selectedCurrency === 'BYNOMO'
-                      ? 'bg-blue-500 text-white shadow-lg'
-                      : 'text-white/40 hover:text-white/60'
-                      }`}
-                  >
-                    CHARLI3
-                  </button>
-                </div>
-              )}
-
-              {network === 'SUI' && accountType === 'real' && (
-                <div className="flex bg-white/5 rounded-lg p-0.5 border border-white/10">
-                  <button
-                    onClick={() => {
-                      setSelectedCurrency('SUI');
-                      setTimeout(() => fetchBalance(address!), 100);
-                    }}
-                    className={`px-2 py-0.5 rounded text-[8px] font-black uppercase transition-all ${suiLedgerSymbol === 'SUI'
-                      ? 'bg-blue-500 text-white shadow-lg'
-                      : 'text-white/40 hover:text-white/60'
-                      }`}
-                  >
-                    SUI
-                  </button>
-                  <button
-                    onClick={() => {
-                      setSelectedCurrency('USDC');
-                      setTimeout(() => fetchBalance(address!), 100);
-                    }}
-                    className={`px-2 py-0.5 rounded text-[8px] font-black uppercase transition-all ${suiLedgerSymbol === 'USDC'
-                      ? 'bg-blue-500 text-white shadow-lg'
-                      : 'text-white/40 hover:text-white/60'
-                      }`}
-                  >
-                    USDC
-                  </button>
-                </div>
-              )}
 
               {/* Refresh Button */}
               {accountType === 'real' && (
@@ -301,20 +234,10 @@ export const BalanceDisplay: React.FC = () => {
                 <div className="flex items-center gap-1">
                   <img
                     src={
-                      currentSymbol === 'BYNOMO' ? '/overflowlogo.png' :
-                        network === 'SUI' ? (suiLedgerSymbol === 'USDC' ? '/logos/usdc-logo.png' : '/logos/sui-logo.png') :
-                          network === 'SOL' ? '/logos/solana-sol-logo.png' :
-                            network === 'XLM' ? '/logos/stellar-xlm-logo.png' :
-                              network === 'XTZ' ? '/logos/tezos-xtz-logo.png' :
-                                network === 'NEAR' ? '/logos/near.png' :
-                                  network === 'STRK' ? '/logos/starknet-strk-logo.svg' :
-                                    network === 'PUSH' ? '/logos/push-logo.png' :
-                                      network === 'SOMNIA' ? '/logos/somnia.jpg' :
-                                        network === 'OCT' ? '/logos/onechain.png' :
-                                          network === 'ZG' ? '/logos/0g.png' :
-                                            network === 'INIT' ? '/logos/initia.png' :
-                                              network === 'APT' ? '/logos/aptos-logo.png' :
-                                                '/logos/bnb-bnb-logo.png'
+                        network === 'PUSH' ? '/logos/push-logo.png' :
+                          network === 'SOMNIA' ? '/logos/somnia.jpg' :
+                            network === 'ZG' ? '/logos/0g.png' :
+                              '/logos/bnb-bnb-logo.png'
                     }
                     alt={currentSymbol}
                     className="w-4 h-4 object-contain"

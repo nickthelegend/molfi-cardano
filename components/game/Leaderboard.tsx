@@ -23,34 +23,20 @@ export const Leaderboard: React.FC = () => {
 
     const getNetworkIcon = (network: string) => {
         switch (network) {
-            case 'SOL': return '/logos/solana-sol-logo.png';
-            case 'SUI': return '/logos/sui-logo.png';
             case 'BNB': return '/logos/bnb-bnb-logo.png';
-            case 'XLM': return '/logos/stellar-xlm-logo.png';
-            case 'XTZ': return '/logos/tezos-xtz-logo.png';
-            case 'NEAR': return '/logos/near.png';
-            case 'STRK': return '/logos/starknet-strk-logo.svg';
-            case 'APT': return '/logos/aptos-logo.png';
             case 'PUSH': return '/logos/push-logo.png';
+            case 'SOMNIA': return '/logos/somnia-logo.png';
+            case 'ZG': return '/logos/zg-logo.png';
             default: return '/logos/bnb-bnb-logo.png';
         }
     };
 
     const getCurrencySymbol = (network: string) => {
         switch (network) {
-            case 'SOL': return 'SOL';
-            case 'SUI': return 'SUI';
             case 'BNB': return 'BNB';
-            case 'XLM': return 'XLM';
-            case 'XTZ': return 'XTZ';
-            case 'NEAR': return 'NEAR';
-            case 'STRK': return 'STRK';
-            case 'APT': return 'APT';
             case 'PUSH': return 'PC';
             case 'SOMNIA': return 'STT';
-            case 'OCT': return 'OCT';
             case 'ZG': return '0G';
-            case 'INIT': return 'INIT';
             default: return 'BNB';
         }
     };

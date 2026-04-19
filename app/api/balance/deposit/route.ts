@@ -157,7 +157,7 @@ export async function POST(request: NextRequest) {
         operation_type: 'platform_fee',
         amount: feeAmount,
         transaction_hash: `fee:deposit:${combinedTxHash}`,
-      }).then(({ error: feeErr }) => {
+      }).then(({ error: feeErr }: any) => {
         if (feeErr) console.warn('[deposit] fee log failed:', feeErr.message);
       });
     }

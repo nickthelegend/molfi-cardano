@@ -40,50 +40,22 @@ export const WalletInfo: React.FC = () => {
   const suiWalletSymbol = selectedCurrency === 'USDC' ? 'USDC' : 'SUI';
 
   const currencySymbol =
-    network === 'SUI' ? suiWalletSymbol :
-      network === 'SOL' ? (selectedCurrency || 'SOL') :
-        network === 'XLM' ? 'XLM' :
-          network === 'XTZ' ? 'XTZ' :
-            network === 'NEAR' ? 'NEAR' :
-              network === 'STRK' ? 'STRK' :
-                network === 'PUSH' ? 'PC' :
-                  network === 'SOMNIA' ? 'STT' :
-                    network === 'OCT' ? 'OCT' :
-                      network === 'ZG' ? '0G' :
-                        network === 'INIT' ? 'INIT' :
-                          network === 'APT' ? 'APT' :
-                            'BNB';
+    network === 'PUSH' ? 'PC' :
+      network === 'SOMNIA' ? 'STT' :
+        network === 'ZG' ? '0G' :
+          'BNB';
 
   const networkName =
-    network === 'SUI' ? 'Sui Network' :
-      network === 'SOL' ? 'Solana' :
-        network === 'XLM' ? 'Stellar' :
-          network === 'XTZ' ? 'Tezos' :
-            network === 'NEAR' ? 'NEAR Protocol' :
-              network === 'STRK' ? 'Starknet Mainnet' :
-                network === 'PUSH' ? 'Push Chain' :
-                  network === 'SOMNIA' ? 'Somnia Testnet' :
-                    network === 'OCT' ? 'OneChain' :
-                      network === 'ZG' ? '0G Mainnet' :
-                        network === 'INIT' ? 'Initia Mainnet' :
-                          network === 'APT' ? 'Aptos Mainnet' :
-                            'BNB Chain';
+    network === 'PUSH' ? 'Push Chain' :
+      network === 'SOMNIA' ? 'Somnia Testnet' :
+        network === 'ZG' ? '0G Mainnet' :
+          'BNB Chain';
 
   const networkLogo =
     network === 'SOMNIA' ? '/logos/somnia.jpg' :
-      network === 'SUI' ? (suiWalletSymbol === 'USDC' ? '/logos/usdc-logo.png' : '/logos/sui-logo.png') :
-        (network === 'SOL' && selectedCurrency === 'BYNOMO') ? '/overflowlogo.png' :
-          network === 'SOL' ? '/logos/solana-sol-logo.png' :
-            network === 'XLM' ? '/logos/stellar-xlm-logo.png' :
-              network === 'XTZ' ? '/logos/tezos-xtz-logo.png' :
-                network === 'NEAR' ? '/logos/near.png' :
-                  network === 'STRK' ? '/logos/starknet-strk-logo.svg' :
-                    network === 'PUSH' ? '/logos/push-logo.png' :
-                      network === 'OCT' ? '/logos/onechain.png' :
-                        network === 'ZG' ? '/logos/0g.png' :
-                          network === 'INIT' ? '/logos/initia.png' :
-                            network === 'APT' ? '/logos/aptos-logo.png' :
-                              '/logos/bnb-bnb-logo.png';
+      network === 'PUSH' ? '/logos/push-logo.png' :
+        network === 'ZG' ? '/logos/zg-logo.png' :
+          '/logos/bnb-bnb-logo.png';
 
   const balance = walletBalance.toFixed(4);
   const isLoading = false; // Store doesn't have isLoading for wallet balance yet, but fetch is fast

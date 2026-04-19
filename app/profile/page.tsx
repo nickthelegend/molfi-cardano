@@ -77,18 +77,9 @@ export default function ProfilePage() {
 
     const ledgerCurrencySymbol = useMemo(() => {
         switch (network) {
-            case 'XTZ': return 'XTZ';
-            case 'NEAR': return 'NEAR';
-            case 'XLM': return 'XLM';
-            case 'SUI': return selectedCurrency === 'USDC' ? 'USDC' : 'SUI';
-            case 'STRK': return 'STRK';
             case 'PUSH': return 'PC';
             case 'SOMNIA': return 'STT';
-            case 'OCT': return 'OCT';
             case 'ZG': return '0G';
-            case 'INIT': return 'INIT';
-            case 'APT': return 'APT';
-            case 'SOL': return selectedCurrency || 'SOL';
             default: return 'BNB';
         }
     }, [network, selectedCurrency]);

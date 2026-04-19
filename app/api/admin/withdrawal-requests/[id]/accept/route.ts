@@ -29,18 +29,15 @@ async function executeTreasuryWithdrawal(
   if (normalizedCurrency === 'BNB') {
     const { transferBNBFromTreasury } = await import('@/lib/bnb/backend-client');
     withdrawTxHash = await transferBNBFromTreasury(userAddress, netWithdrawAmount);
-  } else if (normalizedCurrency === 'XLM') {
-    const { transferXLMFromTreasury } = await import('@/lib/stellar/backend-client');
-    withdrawTxHash = await transferXLMFromTreasury(userAddress, netWithdrawAmount);
   } else if (normalizedCurrency === 'PUSH' || normalizedCurrency === 'PC') {
     const { transferPUSHFromTreasury } = await import('@/lib/push/backend-client');
     withdrawTxHash = await transferPUSHFromTreasury(userAddress, netWithdrawAmount);
   } else if (normalizedCurrency === 'SOMNIA' || normalizedCurrency === 'STT') {
     const { transferSOMNIAFromTreasury } = await import('@/lib/somnia/backend-client');
     withdrawTxHash = await transferSOMNIAFromTreasury(userAddress, netWithdrawAmount);
-  } else if (normalizedCurrency === 'ADA') {
-    const { transferADAFromTreasury } = await import('@/lib/cardano/backend-client');
-    withdrawTxHash = await transferADAFromTreasury(userAddress, netWithdrawAmount);
+  } else if (normalizedCurrency === '0G') {
+    const { transferZGFromTreasury } = await import('@/lib/zg/backend-client');
+    withdrawTxHash = await transferZGFromTreasury(userAddress, netWithdrawAmount);
   } else {
     throw new Error(`Unsupported currency for withdrawal: ${currency}`);
   }

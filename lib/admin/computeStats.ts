@@ -210,12 +210,12 @@ export async function computePlatformStats(): Promise<PlatformStats> {
 
   // ── Referrals ─────────────────────────────────────────────────────────────
   const referrals = referralRows.data ?? [];
-  const demoReferrals = referrals
-    .filter(r => isDemoWallet((r as any).user_address))
-    .reduce((s, r) => s + Number((r as any).referral_count ?? 0), 0);
-  const realReferrals = referrals
-    .filter(r => !isDemoWallet((r as any).user_address))
-    .reduce((s, r) => s + Number((r as any).referral_count ?? 0), 0);
+  const demoReferrals = (referrals as any[])
+    .filter((r: any) => isDemoWallet((r as any).user_address))
+    .reduce((s: number, r: any) => s + Number((r as any).referral_count ?? 0), 0);
+  const realReferrals = (referrals as any[])
+    .filter((r: any) => !isDemoWallet((r as any).user_address))
+    .reduce((s: number, r: any) => s + Number((r as any).referral_count ?? 0), 0);
 
   // ── Sessions ──────────────────────────────────────────────────────────────
   let avgReal = 0, avgDemo = 0, countReal = 0, countDemo = 0;

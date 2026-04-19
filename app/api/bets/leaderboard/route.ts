@@ -140,7 +140,7 @@ async function fetchLeaderboardFromSupabase(
   }
 
   const usernameMap: Record<string, string> = {};
-  profileData?.forEach((p) => {
+  (profileData as any[])?.forEach((p: any) => {
     usernameMap[canonicalHouseUserAddress(p.user_address)] = p.username;
   });
 

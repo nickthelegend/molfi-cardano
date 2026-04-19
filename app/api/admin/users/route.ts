@@ -96,7 +96,7 @@ export async function GET(request: NextRequest) {
         if (referralError) throw referralError;
 
         const referralMap: Record<string, any> = {};
-        referrals?.forEach(r => {
+        referrals?.forEach((r: any) => {
             referralMap[canonicalHouseUserAddress(r.user_address)] = r;
         });
 
@@ -106,7 +106,7 @@ export async function GET(request: NextRequest) {
             .select('user_address, username');
 
         const profileMap: Record<string, string> = {};
-        profiles?.forEach(p => {
+        profiles?.forEach((p: any) => {
             profileMap[canonicalHouseUserAddress(p.user_address)] = p.username ?? '';
         });
 

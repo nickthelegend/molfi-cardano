@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
       .limit(20);
     if (error) return NextResponse.json({ error: 'Failed to load leaderboard' }, { status: 500 });
     return NextResponse.json({
-      leaderboard: (data ?? []).map(r => ({
+      leaderboard: (data ?? []).map((r: any) => ({
         user_address: truncate(r.user_address),
         referral_count: r.referral_count,
         referral_code: r.referral_code,

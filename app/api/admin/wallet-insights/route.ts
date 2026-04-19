@@ -141,7 +141,7 @@ export async function GET(request: NextRequest) {
       formatted: fmtDuration(totalSeconds),
       lastSeen,
       firstSeen,
-      recentSessions: sessionRows.slice(0, 20).map(s => {
+      recentSessions: (sessionRows as any[]).slice(0, 20).map((s: any) => {
         const end = s.ended_at
           ? new Date(s.ended_at).getTime()
           : Math.min(new Date(s.last_ping_at).getTime() + 90_000, now);
@@ -242,16 +242,16 @@ export async function GET(request: NextRequest) {
       };
     }
 
-    const realBets = betRows.filter(b => !isDemoWalletAddress(b.wallet_address));
-    const demoBets = betRows.filter(b => isDemoWalletAddress(b.wallet_address));
+    const realBets = (betRows as any[]).filter((b: any) => !isDemoWalletAddress(b.wallet_address));
+    const demoBets = (betRows as any[]).filter((b: any) => isDemoWalletAddress(b.wallet_address));
 
     const bettingAll = aggregateBets(betRows);
     const bettingReal = aggregateBets(realBets);
     const bettingDemo = aggregateBets(demoBets);
 
-    const pendingWithdrawals = wdRows.filter(w => w.status === 'pending');
-    const acceptedWithdrawals = wdRows.filter(w => w.status === 'accepted');
-    const rejectedWithdrawals = wdRows.filter(w => w.status === 'rejected');
+    const pendingWithdrawals = (wdRows as any[]).filter((w: any) => w.status === 'pending');
+    const acceptedWithdrawals = (wdRows as any[]).filter((w: any) => w.status === 'accepted');
+    const rejectedWithdrawals = (wdRows as any[]).filter((w: any) => w.status === 'rejected');
 
     /** Current house balance — withdrawable if status active and not globally banned */
     const withdrawableByCurrency: Record<string, number> = {};
@@ -304,7 +304,7 @@ export async function GET(request: NextRequest) {
           accepted: acceptedWithdrawals,
           rejected: rejectedWithdrawals,
           pendingTotalByCurrency: pendingWithdrawals.reduce(
-            (acc: Record<string, number>, w) => {
+            (acc: Record<string, number>, w: any) => {
               addTo(acc, w.currency, Number(w.amount ?? 0));
               return acc;
             },

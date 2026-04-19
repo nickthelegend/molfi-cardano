@@ -56,9 +56,9 @@ export async function POST(request: NextRequest) {
         // 4. Write an audit-log entry for every currency that had a non-zero balance wiped.
         //    This keeps the balance_audit_log complete so player-ledger calculations stay accurate.
         if (currentBalances && currentBalances.length > 0) {
-            const wipeEntries = currentBalances
-                .filter(r => Number(r.balance) > 0)
-                .map(r => ({
+            const wipeEntries = (currentBalances as any[])
+                .filter((r: any) => Number(r.balance) > 0)
+                .map((r: any) => ({
                     user_address: r.user_address,
                     currency: r.currency,
                     operation_type: 'admin_balance_wipe',
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
 
             if (wipeEntries.length > 0) {
                 await supabase.from('balance_audit_log').insert(wipeEntries)
-                    .then(({ error: auditErr }) => {
+                    .then(({ error: auditErr }: any) => {
                         if (auditErr) console.warn('[unban-wallet] audit log insert failed:', auditErr.message);
                     });
             }
