@@ -52,104 +52,123 @@ export default function WaitlistPage() {
             </div>
 
             {/* HERO SECTION */}
-            <section id="hero-top" className="min-h-screen flex flex-col justify-center relative overflow-hidden px-4 sm:px-6 lg:px-20">
-                <div className="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-10 sm:gap-12 lg:gap-24 relative isolate">
-                    {/* LEFT SIDE: Big brand (decorative) */}
-                    <div className="relative z-0 flex flex-col justify-center select-none mix-blend-difference">
-                        <motion.div
-                            initial="hidden"
-                            animate="visible"
-                            variants={{
-                                hidden: { opacity: 0 },
-                                visible: {
-                                    opacity: 1,
-                                    transition: {
-                                        staggerChildren: 0.1,
-                                        delayChildren: 0.2
-                                    }
-                                }
-                            }}
-                            className="flex flex-wrap lg:flex-nowrap justify-center lg:justify-start"
-                        >
-                            {Array.from("MOLFI.FUN").map((letter, index) => (
-                                <motion.h1
-                                    key={index}
-                                    variants={{
-                                        hidden: { opacity: 0, x: -50, filter: "blur(20px)" },
-                                        visible: {
-                                            opacity: 1,
-                                            x: 0,
-                                            filter: "blur(0px)",
-                                            transition: {
-                                                type: "spring",
-                                                damping: 25,
-                                                stiffness: 120
-                                            }
-                                        }
-                                    }}
-                                    className="text-[14vw] sm:text-[10vw] lg:text-[8rem] font-black leading-[0.8] tracking-tighter text-white"
-                                    style={{ fontFamily: 'var(--font-orbitron)' }}
-                                >
-                                    {letter}
-                                </motion.h1>
-                            ))}
-                        </motion.div>
-                    </div>
-
-                    {/* RIGHT SIDE: Tagline & live CTA */}
+            <section id="hero-top" className="min-h-screen flex flex-col justify-center relative overflow-hidden px-6 lg:px-20 pt-20">
+                
+                {/* DECORATIVE BACKDROP LETTERS */}
+                <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden opacity-[0.03] lg:opacity-[0.07] mix-blend-plus-lighter">
                     <motion.div
-                        initial={{ x: 100, opacity: 0, filter: "blur(10px)" }}
-                        animate={{ x: 0, opacity: 1, filter: "blur(0px)" }}
-                        transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="relative z-20 flex flex-col justify-center items-center lg:items-start lg:pl-4 -mt-8 lg:mt-0 gap-6 lg:gap-8 text-center lg:text-left"
+                        initial="hidden"
+                        animate="visible"
+                        variants={{
+                            hidden: { opacity: 0 },
+                            visible: {
+                                opacity: 1,
+                                transition: { staggerChildren: 0.05 }
+                            }
+                        }}
+                        className="flex gap-4 sm:gap-8 lg:gap-12"
                     >
-                        <Link
-                            href="/litepaper"
-                            className="group inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-4 py-2 text-[10px] sm:text-xs font-black uppercase tracking-[0.18em] text-blue-100/80 shadow-[0_0_35px_-12px_rgba(37,99,235,0.4)] hover:bg-blue-400/20 transition-colors"
-                        >
-                            <span className="inline-block h-2 w-2 rounded-full bg-blue-300 animate-pulse" />
-                            Molfi.fun Litepaper is now LIVE
-                            <span className="group-hover:translate-x-0.5 transition-transform">↗</span>
-                        </Link>
+                        {Array.from("MOLFI").map((letter, index) => (
+                            <motion.span
+                                key={index}
+                                variants={{
+                                    hidden: { opacity: 0, scale: 0.5, filter: "blur(20px)" },
+                                    visible: { 
+                                        opacity: 1, 
+                                        scale: 1, 
+                                        filter: "blur(0px)",
+                                        transition: { type: "spring", damping: 30, stiffness: 50 }
+                                    }
+                                }}
+                                className="text-[25vw] lg:text-[20rem] font-black leading-none text-white select-none"
+                                style={{ fontFamily: 'var(--font-orbitron)' }}
+                            >
+                                {letter}
+                            </motion.span>
+                        ))}
+                    </motion.div>
+                </div>
 
-                        <motion.h2
+                <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center gap-10 sm:gap-14">
+                    {/* Top Kicker */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-blue-400/20 bg-blue-400/5 backdrop-blur-md"
+                    >
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-300/80">
+                            The Evolution of binary options
+                        </span>
+                    </motion.div>
+
+                    {/* Main Headline */}
+                    <div className="space-y-6 sm:space-y-8">
+                        <motion.h1
+                            initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                            className="text-4xl sm:text-6xl lg:text-8xl font-black tracking-tight text-white leading-[1.05]"
+                            style={{ fontFamily: 'var(--font-orbitron)' }}
+                        >
+                            DE-FI PREDICTIONS, <br />
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-[length:200%_auto] animate-gradient-x">
+                                MOLFI POWERED.
+                            </span>
+                        </motion.h1>
+
+                        <motion.p
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-                            className="text-2xl lg:text-5xl font-bold text-white tracking-tight leading-tight"
+                            transition={{ duration: 0.8, delay: 0.5 }}
+                            className="text-sm sm:text-lg text-white/40 font-medium max-w-2xl mx-auto leading-relaxed px-4"
                         >
-                            De-Fi Predictions, <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Molfi Powered.</span>
-                        </motion.h2>
-                        <p className="text-sm lg:text-base text-white/45 font-medium max-w-md leading-relaxed mx-auto lg:mx-0">
-                            The future of binary options on Cardano. Connect, predict, and settle with millisecond precision and decentralized security.
-                        </p>
-                        
+                            The premier high-frequency binary options protocol on Cardano. Experience sub-second execution, multi-asset markets, and decentralized settlements.
+                        </motion.p>
+                    </div>
+
+                    {/* Buttons */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.8, delay: 0.7 }}
+                        className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
+                    >
                         <Link
                             href="/trade"
-                            className="inline-flex items-center justify-center gap-2 px-10 py-4 bg-white text-black rounded-full font-black uppercase tracking-widest text-xs sm:text-sm hover:bg-gray-200 transition-all hover:scale-105 active:scale-95 shadow-[0_20px_50px_-15px_rgba(255,255,255,0.2)]"
+                            className="w-full sm:w-auto px-12 py-4 bg-white text-black rounded-full font-black uppercase tracking-widest text-xs sm:text-sm hover:scale-105 transition-all shadow-[0_20px_50px_-15px_rgba(255,255,255,0.3)]"
                         >
-                            Launch App
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
+                            Launch Application
                         </Link>
+                        <button
+                            onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+                            className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-white/40 hover:text-white transition-colors py-2"
+                        >
+                            Explore Protocol <span className="ml-1 opacity-50">↓</span>
+                        </button>
                     </motion.div>
                 </div>
             </section>
 
-            <section id="how-it-works" className="relative py-24 sm:py-32 lg:py-40 border-y border-white/[0.05]">
+            {/* CHAINS + DEX LOGOS SECTION — Immediate proof below hero */}
+            <section className="relative z-10 -mt-10 mb-20 lg:mb-32">
+                <LogosMarqueeSection />
+            </section>
+
+            {/* HOW IT WORKS SECTION */}
+            <section id="how-it-works" className="relative py-32 sm:py-48 border-y border-white/[0.05] bg-black/20">
                 <div className="section-content relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6">
-                    <div className="text-center mb-16 sm:mb-20 lg:mb-24">
-                        <div className="text-blue-400/60 font-mono text-[10px] mb-4 uppercase tracking-[0.35em] flex items-center justify-center gap-3">
-                            <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse shadow-[0_0_10px_rgba(96,165,250,0.5)]" />
-                            Infrastructure
+                    <div className="text-center mb-20 sm:mb-28">
+                        <div className="text-blue-500/60 font-mono text-[10px] mb-4 uppercase tracking-[0.35em] flex items-center justify-center gap-3">
+                            <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
+                            Technical Architecture
                         </div>
-                        <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-white mb-6 uppercase" style={{ fontFamily: 'var(--font-orbitron)' }}>
-                            Core Flow
+                        <h2 className="text-4xl sm:text-7xl font-black tracking-tighter text-white mb-6 uppercase" style={{ fontFamily: 'var(--font-orbitron)' }}>
+                            Core Loop
                         </h2>
                         <p className="text-white/35 max-w-2xl mx-auto text-xs sm:text-sm font-bold uppercase tracking-widest leading-relaxed">
-                            A seamless hybrid architecture designed for speed and verifiability.
+                            How Molfi achieves professional-grade speed with full on-chain verifiability.
                         </p>
                     </div>
 
@@ -159,35 +178,34 @@ export default function WaitlistPage() {
                 </div>
             </section>
 
-            {/* CHAINS + DEX LOGOS SECTION */}
-            <LogosMarqueeSection />
-
             {/* FAQ SECTION */}
-            <section className="py-24 sm:py-32 bg-white/[0.02]">
+            <section className="py-32 sm:py-48">
                 <div className="section-content max-w-[1400px] mx-auto px-6">
-                    <div className="faq-grid grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-16 lg:gap-24">
+                    <div className="faq-grid grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-20 lg:gap-32">
                         <div className="faq-title-area">
                             <div className="text-blue-500 font-black uppercase tracking-[0.4em] text-xs mb-8">FAQ</div>
                             <h2 className="text-5xl sm:text-6xl font-black tracking-tighter mb-8 leading-[0.9]">Common<br />Questions</h2>
                             <p className="text-white/30 text-lg font-medium max-w-sm">
-                                Find answers to common technical and operational questions.
+                                Comprehensive answers to help you navigate the Molfi ecosystem.
                             </p>
                         </div>
 
-                        <div className="faq-accordion-list space-y-4">
+                        <div className="faq-accordion-list space-y-6">
                             {faqs.map((faq, i) => (
                                 <div
                                     key={i}
-                                    className={`faq-item group border border-white/[0.05] rounded-2xl overflow-hidden transition-all ${activeFaq === i ? 'bg-white/[0.03] border-white/10' : 'hover:border-white/10'}`}
+                                    className={`faq-item group border border-white/[0.05] rounded-3xl overflow-hidden transition-all ${activeFaq === i ? 'bg-white/[0.02] border-white/10' : 'hover:border-white/10'}`}
                                     onClick={() => setActiveFaq(activeFaq === i ? null : i)}
                                 >
-                                    <div className="faq-question-wrap p-6 cursor-pointer flex justify-between items-center">
-                                        <h4 className="faq-question text-lg font-bold text-white/80">{faq.question}</h4>
-                                        <div className={`faq-icon text-2xl transition-transform duration-300 ${activeFaq === i ? 'rotate-45 text-blue-400' : 'text-white/20'}`}>+</div>
+                                    <div className="faq-question-wrap p-8 cursor-pointer flex justify-between items-center">
+                                        <h4 className="faq-question text-xl font-bold text-white/80">{faq.question}</h4>
+                                        <div className={`faq-icon text-2xl transition-transform duration-500 ${activeFaq === i ? 'rotate-180 text-blue-400' : 'text-white/10'}`}>
+                                            {activeFaq === i ? '−' : '+'}
+                                        </div>
                                     </div>
                                     {activeFaq === i && (
-                                        <div className="faq-answer px-6 pb-6 animate-in slide-in-from-top-2 duration-300">
-                                            <p className="faq-answer-text text-white/40 leading-relaxed">
+                                        <div className="faq-answer px-8 pb-8 animate-in fade-in slide-in-from-top-2 duration-500">
+                                            <p className="faq-answer-text text-white/40 text-lg leading-relaxed">
                                                 {faq.answer}
                                             </p>
                                         </div>
@@ -200,19 +218,22 @@ export default function WaitlistPage() {
             </section>
 
             {/* CTA SECTION */}
-            <section className="py-24 sm:py-40">
+            <section className="py-32 sm:py-56">
                 <div className="max-w-[1400px] mx-auto px-6">
                     <motion.div
-                        initial={{ opacity: 0, y: 40 }}
+                        initial={{ opacity: 0, y: 60 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="bg-gradient-to-br from-blue-600/20 to-purple-600/20 border border-white/10 rounded-[2rem] p-12 sm:p-20 text-center relative overflow-hidden group"
+                        viewport={{ once: true, margin: "-100px" }}
+                        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                        className="bg-gradient-to-tr from-white/5 to-blue-500/5 border border-white/10 rounded-[3rem] p-16 sm:p-28 text-center relative overflow-hidden group"
                     >
-                        <div className="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity blur-3xl" />
-                        <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-10 max-w-2xl mx-auto leading-tight">Ready to trade with millisecond precision?</h2>
-                        <Link href="/trade" className="inline-flex items-center gap-3 px-10 py-4 bg-white text-black rounded-full font-black uppercase tracking-widest text-sm hover:scale-105 active:scale-95 transition-all">
+                        <div className="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity blur-[100px]" />
+                        <h2 className="text-3xl sm:text-6xl font-black tracking-tighter mb-12 max-w-3xl mx-auto leading-tight" style={{ fontFamily: 'var(--font-orbitron)' }}>
+                            Join the next generation of Cardano traders
+                        </h2>
+                        <Link href="/trade" className="inline-flex items-center gap-4 px-14 py-5 bg-white text-black rounded-full font-black uppercase tracking-widest text-sm hover:scale-105 active:scale-95 transition-all shadow-2xl">
                             Start Trading
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="m9 18 6-6-6-6" />
                             </svg>
                         </Link>
@@ -221,20 +242,25 @@ export default function WaitlistPage() {
             </section>
 
             {/* FOOTER SECTION */}
-            <footer className="py-12 px-6 border-t border-white/[0.05] bg-black/40 backdrop-blur-md">
-                <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
-                    <div className="font-black tracking-tighter text-xl" style={{ fontFamily: 'var(--font-orbitron)' }}>
-                        MOLFI.FUN
+            <footer className="py-16 px-10 border-t border-white/[0.05] bg-black/60 backdrop-blur-2xl">
+                <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+                    <div className="flex flex-col items-center md:items-start gap-4">
+                        <div className="font-black tracking-tighter text-2xl" style={{ fontFamily: 'var(--font-orbitron)' }}>
+                            MOLFI.FUN
+                        </div>
+                        <p className="text-[10px] font-bold text-white/10 uppercase tracking-widest">
+                            Built for high-performance DeFi
+                        </p>
                     </div>
                     
-                    <div className="flex items-center gap-8 text-[10px] font-bold uppercase tracking-widest text-white/20">
+                    <div className="flex items-center gap-10 text-[10px] font-black uppercase tracking-[0.25em] text-white/20">
                         <a href="https://x.com/molfifun" className="hover:text-white transition-colors">X / Twitter</a>
-                        <a href="#" className="hover:text-white transition-colors">Docs</a>
+                        <a href="#" className="hover:text-white transition-colors">Documentation</a>
                         <a href="#" className="hover:text-white transition-colors">GitHub</a>
                     </div>
 
-                    <div className="text-[10px] font-medium text-white/10">
-                        © 2026 Molfi Protocol. All rights reserved.
+                    <div className="text-[10px] font-bold text-white/10 uppercase tracking-widest">
+                        © 2026 Molfi Protocol
                     </div>
                 </div>
             </footer>

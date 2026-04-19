@@ -60,14 +60,8 @@ export function Header() {
                 )}
             </div>
 
-            {/* Center Section: Navigation Links */}
-            <div className="flex-1 hidden xl:flex justify-center items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-white/55">
-                {pathname === '/' && (
-                    <>
-                        <Link href="/litepaper" className="hover:text-white transition-colors">Litepaper</Link>
-                    </>
-                )}
-            </div>
+            {/* Center Section: Empty for now (kept for spacing balance if needed, or removed for 2-col look) */}
+            <div className="flex-1 hidden xl:flex justify-center items-center" />
 
             {/* Right Section: Launch DApp / Demo Mode Toggle / Wallet */}
             <div className="flex-1 flex justify-end items-center gap-2 sm:gap-4">
