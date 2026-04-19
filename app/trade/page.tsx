@@ -6,18 +6,17 @@ import { BetHistory, MiniHistory } from '@/components/history';
 import { WalletConnect, WalletInfo } from '@/components/wallet';
 import { QuickTour } from '@/components/tour/QuickTour';
 import { PriceTicker } from '@/components/ui/PriceTicker';
-import { OracleBlitzPanel } from '@/components/game/OracleBlitzPanel';
-import { useStore, useUserTier } from '@/lib/store';
+import { OracleBlitzGame } from '@/components/game/OracleBlitzGame';
+import { useStore } from '@/lib/store';
 import { connectCardanoWallet } from '@/lib/cardano/wallet';
 import { useToast } from '@/lib/hooks/useToast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Zap, Wallet } from 'lucide-react';
 
-export default function Home() {
+export default function TradePage() {
   const isTourOpen = useStore((state) => state.isTourOpen);
   const setIsTourOpen = useStore((state) => state.setIsTourOpen);
   const toast = useToast();
 
-  // Oracle Blitz state
   const [isOracleBlitzOpen, setIsOracleBlitzOpen] = useState(false);
   const [isConnectingWallet, setIsConnectingWallet] = useState(false);
 
@@ -28,32 +27,13 @@ export default function Home() {
     setAddress,
     setIsConnected,
     setNetwork,
-    setWalletBalance,
-    fetchCurrentRoom,
-    fetchOraclePrice,
-    refreshJackpot,
-    setOracleLoading
+    setWalletBalance
   } = useStore();
 
-  // Initialize Oracle Blitz data when opened
-  useEffect(() => {
-    if (isOracleBlitzOpen) {
-      fetchCurrentRoom();
-      fetchOraclePrice();
-      refreshJackpot();
-    }
-  }, [isOracleBlitzOpen]);
-
-  // Connect Cardano wallet
   const handleConnectCardano = async () => {
     try {
       setIsConnectingWallet(true);
       const connection = await connectCardanoWallet();
-
-      // Verify network is preprod
-      if (connection.networkId !== 0 && connection.networkId !== 1) {
-        throw new Error('Please switch to Preprod or Mainnet');
-      }
 
       if (connection.networkId === 0) {
         setNetwork('CARDANO');
@@ -71,7 +51,7 @@ export default function Home() {
     }
   };
 
-  // Auto-connect if previously connected
+  // Auto-connect on load if previously connected
   useEffect(() => {
     const savedAddress = localStorage.getItem('oracle_blitz_address');
     if (savedAddress && !isConnected) {
@@ -89,35 +69,41 @@ export default function Home() {
   return (
     <div className="h-full w-full bg-[#02040A] overflow-hidden relative flex flex-col">
       {/* Oracle Blitz Header Banner */}
-      <div className="bg-gradient-to-r from-blue-900/30 via-purple-900/20 to-blue-900/30 border-b border-blue-500/20 px-4 py-2">
+      <div className="bg-gradient-to-r from-blue-900/30 via-purple-900/20 to-blue-900/30 border-b border-blue-500/20 px-4 py-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center">
-              <span className="text-blue-400 text-sm">⚡</span>
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+              <Zap className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-sm font-black text-white uppercase tracking-wider">
+              <h1 className="text-xl font-black text-white uppercase tracking-wider flex items-center gap-2">
                 Oracle Blitz
+                <span className="text-[9px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/30">PREPROD</span>
               </h1>
-              <p className="text-[9px] text-gray-400">10 Minute ADA Prediction</p>
+              <p className="text-[10px] text-gray-400">10 Minute ADA Price Prediction Market</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {isConnected ? (
               <button
                 onClick={() => setIsOracleBlitzOpen(true)}
-                className="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-bold text-white transition-all"
+                className="px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-xl text-sm font-bold text-white transition-all shadow-lg shadow-blue-500/20 flex items-center gap-2"
               >
+                <Zap className="w-4 h-4" />
                 Enter Market
               </button>
             ) : (
               <button
                 onClick={handleConnectCardano}
                 disabled={isConnectingWallet}
-                className="px-4 py-1.5 bg-blue-600/50 hover:bg-blue-600 rounded-lg text-xs font-bold text-white transition-all flex items-center gap-2 disabled:opacity-50"
+                className="px-6 py-2 bg-blue-600/50 hover:bg-blue-600 rounded-xl text-sm font-bold text-white transition-all flex items-center gap-2 disabled:opacity-50"
               >
-                {isConnectingWallet && <Loader2 className="w-3 h-3 animate-spin" />}
+                {isConnectingWallet ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Wallet className="w-4 h-4" />
+                )}
                 Connect Wallet
               </button>
             )}
@@ -134,18 +120,11 @@ export default function Home() {
         <MiniHistory />
       </div>
 
-      {/* Oracle Blitz Panel (Slide-out) */}
-      {isOracleBlitzOpen && (
-        <div className="fixed inset-0 z-50 flex">
-          <div className="flex-1" onClick={() => setIsOracleBlitzOpen(false)} />
-          <div className="w-full max-w-sm bg-black border-l border-white/10">
-            <OracleBlitzPanel
-              isOpen={isOracleBlitzOpen}
-              onClose={() => setIsOracleBlitzOpen(false)}
-            />
-          </div>
-        </div>
-      )}
+      {/* Oracle Blitz Modal */}
+      <OracleBlitzGame 
+        isOpen={isOracleBlitzOpen} 
+        onClose={() => setIsOracleBlitzOpen(false)} 
+      />
 
       {/* Tour Component */}
       <QuickTour isOpen={isTourOpen} onClose={() => setIsTourOpen(false)} />

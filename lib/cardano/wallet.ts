@@ -1,9 +1,8 @@
-import { BrowserWallet, Transaction, Asset, KoiosProvider } from '@meshsdk/core';
-import { Wallet } from '@meshsdk/react';
+import { BrowserWallet, Transaction, KoiosProvider } from '@meshsdk/core';
 
 export interface CardanoWalletState {
   address: string | null;
-  balance: number; // in ADA
+  balance: number;
   wallet: BrowserWallet | null;
   connected: boolean;
   networkId: number | null;
@@ -13,14 +12,10 @@ export interface CardanoWalletState {
 const PREPROD_NETWORK_ID = 0;
 const MAINNET_NETWORK_ID = 1;
 
-// Blockfrost provider for preprod
-export const createProvider = () => {
-  const projectId = process.env.NEXT_PUBLIC_BLOCKFROST_PROJECT_ID || '';
-  if (!projectId) {
-    throw new Error('Blockfrost project ID not configured');
-  }
+export function createProvider() {
+  const projectId = process.env.NEXT_PUBLIC_BLOCKFROST_PROJECT_ID || 'preprodFzYIfO6BdUE1PvHWIiekgYE1ixMa9XF9';
   return new KoiosProvider('preprod', projectId);
-};
+}
 
 export interface WalletConnection {
   address: string;
@@ -34,17 +29,15 @@ export async function connectCardanoWallet(): Promise<WalletConnection> {
   try {
     const wallets = await BrowserWallet.getAvailableWallets();
 
-    // Priority order: Nami, Lace, Flint, Exodus, others
     const preferredWallets = ['Nami', 'Lace', 'Flint', 'Exodus', 'CardWallet', 'Typhon'];
-    
     let selectedWallet = wallets.find(w => preferredWallets.includes(w.name));
-    
+
     if (!selectedWallet && wallets.length > 0) {
       selectedWallet = wallets[0];
     }
 
     if (!selectedWallet) {
-      throw new Error('No Cardano wallet found. Please install Nami, Lace, or another CIP-30 compatible wallet.');
+      throw new Error('No Cardano wallet found. Please install Nami, Lace, or another CIP-30 wallet.');
     }
 
     await selectedWallet.enable();
@@ -53,11 +46,10 @@ export async function connectCardanoWallet(): Promise<WalletConnection> {
     const address = addresses[0];
 
     const balanceValue = await selectedWallet.getLovelace();
-    const balance = balanceValue / 1_000_000; // Convert lovelace to ADA
+    const balance = balanceValue / 1_000_000;
 
     const networkId = await selectedWallet.getNetworkId();
 
-    // Verify we're on preprod
     if (networkId !== PREPROD_NETWORK_ID && networkId !== MAINNET_NETWORK_ID) {
       throw new Error('Unknown network. Please switch to Preprod or Mainnet.');
     }
@@ -77,9 +69,8 @@ export async function connectCardanoWallet(): Promise<WalletConnection> {
   }
 }
 
-export async function disconnectCardanoWallet(wallet: BrowserWallet): Promise<void> {
-  // CIP-30 doesn't have explicit disconnect, but we can clear local state
-  // The wallet will remain connected in the extension
+export async function disconnectCardanoWallet(_wallet: BrowserWallet): Promise<void> {
+  // CIP-30 doesn't have explicit disconnect
 }
 
 export async function getWalletBalance(wallet: BrowserWallet): Promise<number> {
@@ -96,7 +87,6 @@ export interface SendAdaParams {
   wallet: BrowserWallet;
   toAddress: string;
   amountAda: number;
-  provider?: ReturnType<typeof createProvider>;
 }
 
 export async function sendAda({ wallet, toAddress, amountAda }: SendAdaParams): Promise<string> {
@@ -104,10 +94,7 @@ export async function sendAda({ wallet, toAddress, amountAda }: SendAdaParams): 
 
   const tx = new Transaction({ initiator: wallet })
     .sendLovelace(
-      {
-        address: toAddress,
-        datum: { inline: null }
-      },
+      { address: toAddress, datum: { inline: null } },
       amountLovelace.toString()
     );
 
@@ -135,10 +122,7 @@ export async function sendAdaWithMetadata({
 
   let tx = new Transaction({ initiator: wallet })
     .sendLovelace(
-      {
-        address: toAddress,
-        datum: { inline: null }
-      },
+      { address: toAddress, datum: { inline: null } },
       amountLovelace.toString()
     );
 
