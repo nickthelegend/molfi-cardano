@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useOverflowStore } from '@/lib/store';
 import { ToastProvider } from '@/components/ui/ToastProvider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { WalletProvider } from '@/components/WalletProvider';
 
 // Custom Components
 import { ReferralSync } from './ReferralSync';
@@ -45,9 +46,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ReferralSync />
-      {children}
-      <ToastProvider />
+      <WalletProvider>
+        <ReferralSync />
+        {children}
+        <ToastProvider />
+      </WalletProvider>
     </QueryClientProvider>
   );
 }
